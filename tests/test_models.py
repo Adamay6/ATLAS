@@ -7,8 +7,8 @@ from copy import deepcopy
 from datetime import date
 from pathlib import Path
 
-for folder in ("experiments", "ml"):
-    sys.path.insert(0, str(Path(folder).resolve()))
+sys.path.insert(0, str(Path("experiments").resolve()))
+sys.path.insert(0, str(Path("ml").resolve()))
 import numpy as np
 from behavior import fit
 from compare import validate
