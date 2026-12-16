@@ -1,0 +1,2803 @@
+{
+  "python": "3.12.14",
+  "cpu": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+  "financeSec": 4.228582399999141,
+  "finance": {
+    "days": 548,
+    "start": "2025-06-17",
+    "active": 515,
+    "models": [
+      {
+        "h": 7,
+        "best": "V1",
+        "scores": {
+          "V1": {
+            "validation": {
+              "n": 8,
+              "mae": 48.46944453390046,
+              "rmse": 68.73673274888785,
+              "wape": 0.3458243534191351,
+              "coverage": 1.0,
+              "intervalN": 3
+            },
+            "test": {
+              "n": 4,
+              "mae": 45.44515514763558,
+              "rmse": 62.13771854047604,
+              "wape": 0.27779485702361373,
+              "coverage": 0.5,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 464,
+                "date": "2026-09-24",
+                "actual": 270.9600000000004,
+                "estimate": 100.94864197530865,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 471,
+                "date": "2026-10-01",
+                "actual": 123.58999999999992,
+                "estimate": 114.34102272727273,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 478,
+                "date": "2026-10-08",
+                "actual": 145.43999999999983,
+                "estimate": 113.80911111111112,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 485,
+                "date": "2026-10-15",
+                "actual": 68.00999999999931,
+                "estimate": 115.90584269662921,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 492,
+                "date": "2026-10-22",
+                "actual": 153.10999999999945,
+                "estimate": 109.63730337078651,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 499,
+                "date": "2026-10-29",
+                "actual": 163.46999999999935,
+                "estimate": 112.52499999999999,
+                "split": "validation",
+                "low": 0,
+                "high": 282.5363580246917
+              },
+              {
+                "origin": 506,
+                "date": "2026-11-05",
+                "actual": 84.45999999999844,
+                "estimate": 116.42944444444444,
+                "split": "validation",
+                "low": 65.48444444444509,
+                "high": 167.37444444444378
+              },
+              {
+                "origin": 513,
+                "date": "2026-11-12",
+                "actual": 112.2099999999989,
+                "estimate": 114.79134831460675,
+                "split": "validation",
+                "low": 63.8463483146074,
+                "high": 165.73634831460612
+              },
+              {
+                "origin": 520,
+                "date": "2026-11-19",
+                "actual": 173.65999999999985,
+                "estimate": 115.54876404494382,
+                "split": "test",
+                "low": 64.60376404494447,
+                "high": 166.4937640449432
+              },
+              {
+                "origin": 527,
+                "date": "2026-11-26",
+                "actual": 129.0300000000002,
+                "estimate": 121.35640449438202,
+                "split": "test",
+                "low": 63.24516853932599,
+                "high": 179.46764044943805
+              },
+              {
+                "origin": 534,
+                "date": "2026-12-03",
+                "actual": 117.59999999999968,
+                "estimate": 124.21174418604652,
+                "split": "test",
+                "low": 66.10050823099049,
+                "high": 182.32298014110256
+              },
+              {
+                "origin": 541,
+                "date": "2026-12-10",
+                "actual": 234.08000000000106,
+                "estimate": 124.69595505617978,
+                "split": "test",
+                "low": 73.75095505618043,
+                "high": 175.64095505617914
+              }
+            ],
+            "trainMs": 0.01200000406242907,
+            "inferMs": 0.9527999973215628
+          },
+          "Saisonnier": {
+            "validation": {
+              "n": 8,
+              "mae": 80.74625000000003,
+              "rmse": 100.87190918437126,
+              "wape": 0.5761159420289881,
+              "coverage": 1.0,
+              "intervalN": 3
+            },
+            "test": {
+              "n": 4,
+              "mae": 58.49750000000027,
+              "rmse": 69.76061693391233,
+              "wape": 0.35758057368155755,
+              "coverage": 0.75,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 464,
+                "date": "2026-09-24",
+                "actual": 270.9600000000004,
+                "estimate": 73.86,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 471,
+                "date": "2026-10-01",
+                "actual": 123.58999999999992,
+                "estimate": 270.96000000000004,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 478,
+                "date": "2026-10-08",
+                "actual": 145.43999999999983,
+                "estimate": 123.59000000000002,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 485,
+                "date": "2026-10-15",
+                "actual": 68.00999999999931,
+                "estimate": 145.44,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 492,
+                "date": "2026-10-22",
+                "actual": 153.10999999999945,
+                "estimate": 68.00999999999999,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 499,
+                "date": "2026-10-29",
+                "actual": 163.46999999999935,
+                "estimate": 153.11,
+                "split": "validation",
+                "low": 0,
+                "high": 350.2100000000004
+              },
+              {
+                "origin": 506,
+                "date": "2026-11-05",
+                "actual": 84.45999999999844,
+                "estimate": 163.46999999999997,
+                "split": "validation",
+                "low": 16.099999999999852,
+                "high": 310.8400000000001
+              },
+              {
+                "origin": 513,
+                "date": "2026-11-12",
+                "actual": 112.2099999999989,
+                "estimate": 84.46,
+                "split": "validation",
+                "low": 0,
+                "high": 231.8300000000001
+              },
+              {
+                "origin": 520,
+                "date": "2026-11-19",
+                "actual": 173.65999999999985,
+                "estimate": 112.21,
+                "split": "test",
+                "low": 0,
+                "high": 259.5800000000001
+              },
+              {
+                "origin": 527,
+                "date": "2026-11-26",
+                "actual": 129.0300000000002,
+                "estimate": 173.66000000000003,
+                "split": "test",
+                "low": 26.289999999999907,
+                "high": 321.03000000000014
+              },
+              {
+                "origin": 534,
+                "date": "2026-12-03",
+                "actual": 117.59999999999968,
+                "estimate": 129.03,
+                "split": "test",
+                "low": 0,
+                "high": 276.4000000000001
+              },
+              {
+                "origin": 541,
+                "date": "2026-12-10",
+                "actual": 234.08000000000106,
+                "estimate": 117.59999999999998,
+                "split": "test",
+                "low": 32.500000000000526,
+                "high": 202.69999999999942
+              }
+            ],
+            "trainMs": 0.009400009730597958,
+            "inferMs": 0.22249999165069312
+          },
+          "Ridge": {
+            "validation": {
+              "n": 8,
+              "mae": 50.328075299487296,
+              "rmse": 69.34840455214413,
+              "wape": 0.3590854870866444,
+              "coverage": 1.0,
+              "intervalN": 3
+            },
+            "test": {
+              "n": 4,
+              "mae": 49.61296335727369,
+              "rmse": 66.67277950677209,
+              "wape": 0.30327162527177975,
+              "coverage": 0.5,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 464,
+                "date": "2026-09-24",
+                "actual": 270.9600000000004,
+                "estimate": 99.80289316855252,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 471,
+                "date": "2026-10-01",
+                "actual": 123.58999999999992,
+                "estimate": 96.64231517270012,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 478,
+                "date": "2026-10-08",
+                "actual": 145.43999999999983,
+                "estimate": 106.30594468588856,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 485,
+                "date": "2026-10-15",
+                "actual": 68.00999999999931,
+                "estimate": 110.4032970697748,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 492,
+                "date": "2026-10-22",
+                "actual": 153.10999999999945,
+                "estimate": 108.71225095000798,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 499,
+                "date": "2026-10-29",
+                "actual": 163.46999999999935,
+                "estimate": 118.09375702723646,
+                "split": "validation",
+                "low": 0,
+                "high": 289.25086385868434
+              },
+              {
+                "origin": 506,
+                "date": "2026-11-05",
+                "actual": 84.45999999999844,
+                "estimate": 117.53304277118325,
+                "split": "validation",
+                "low": 72.15679979842037,
+                "high": 162.90928574394613
+              },
+              {
+                "origin": 513,
+                "date": "2026-11-12",
+                "actual": 112.2099999999989,
+                "estimate": 112.35542355932368,
+                "split": "validation",
+                "low": 66.9791805865608,
+                "high": 157.73166653208656
+              },
+              {
+                "origin": 520,
+                "date": "2026-11-19",
+                "actual": 173.65999999999985,
+                "estimate": 112.93665291513204,
+                "split": "test",
+                "low": 67.56040994236916,
+                "high": 158.3128958878949
+              },
+              {
+                "origin": 527,
+                "date": "2026-11-26",
+                "actual": 129.0300000000002,
+                "estimate": 113.99087115194756,
+                "split": "test",
+                "low": 53.26752406707975,
+                "high": 174.71421823681538
+              },
+              {
+                "origin": 534,
+                "date": "2026-12-03",
+                "actual": 117.59999999999968,
+                "estimate": 112.563375309104,
+                "split": "test",
+                "low": 51.84002822423619,
+                "high": 173.28672239397181
+              },
+              {
+                "origin": 541,
+                "date": "2026-12-10",
+                "actual": 234.08000000000106,
+                "estimate": 116.42724719472243,
+                "split": "test",
+                "low": 71.05100422195954,
+                "high": 161.8034901674853
+              }
+            ],
+            "trainMs": 39.757400008966215,
+            "inferMs": 0.5397999993874691
+          },
+          "Boosting": {
+            "validation": {
+              "n": 8,
+              "mae": 47.95509414842853,
+              "rmse": 68.45976619509719,
+              "wape": 0.34215451789291396,
+              "coverage": 1.0,
+              "intervalN": 3
+            },
+            "test": {
+              "n": 4,
+              "mae": 43.7166893027416,
+              "rmse": 60.91103151000211,
+              "wape": 0.2672291780047468,
+              "coverage": 0.75,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 464,
+                "date": "2026-09-24",
+                "actual": 270.9600000000004,
+                "estimate": 100.66748590989164,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 471,
+                "date": "2026-10-01",
+                "actual": 123.58999999999992,
+                "estimate": 114.59126058529344,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 478,
+                "date": "2026-10-08",
+                "actual": 145.43999999999983,
+                "estimate": 119.00584683409167,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 485,
+                "date": "2026-10-15",
+                "actual": 68.00999999999931,
+                "estimate": 124.92525998464453,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 492,
+                "date": "2026-10-22",
+                "actual": 153.10999999999945,
+                "estimate": 115.13821877591116,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 499,
+                "date": "2026-10-29",
+                "actual": 163.46999999999935,
+                "estimate": 122.79226345376843,
+                "split": "validation",
+                "low": 0,
+                "high": 293.0847775438772
+              },
+              {
+                "origin": 506,
+                "date": "2026-11-05",
+                "actual": 84.45999999999844,
+                "estimate": 121.1589438064164,
+                "split": "validation",
+                "low": 64.24368382177119,
+                "high": 178.07420379106162
+              },
+              {
+                "origin": 513,
+                "date": "2026-11-12",
+                "actual": 112.2099999999989,
+                "estimate": 117.86162495532137,
+                "split": "validation",
+                "low": 60.94636497067616,
+                "high": 174.77688493996658
+              },
+              {
+                "origin": 520,
+                "date": "2026-11-19",
+                "actual": 173.65999999999985,
+                "estimate": 121.53628325147398,
+                "split": "test",
+                "low": 64.62102326682876,
+                "high": 178.4515432361192
+              },
+              {
+                "origin": 527,
+                "date": "2026-11-26",
+                "actual": 129.0300000000002,
+                "estimate": 127.81776596341092,
+                "split": "test",
+                "low": 70.9025059787657,
+                "high": 184.73302594805614
+              },
+              {
+                "origin": 534,
+                "date": "2026-12-03",
+                "actual": 117.59999999999968,
+                "estimate": 129.69613557845707,
+                "split": "test",
+                "low": 72.78087559381186,
+                "high": 186.6113955631023
+              },
+              {
+                "origin": 541,
+                "date": "2026-12-10",
+                "actual": 234.08000000000106,
+                "estimate": 124.6453291526072,
+                "split": "test",
+                "low": 72.52161240408132,
+                "high": 176.7690459011331
+              }
+            ],
+            "trainMs": 1529.9981000098342,
+            "inferMs": 3.753199995117029
+          }
+        },
+        "trainMs": 0.014299999747890979,
+        "rows": 90,
+        "radius": 58.11123595505603,
+        "eligible": true,
+        "level": 1,
+        "amount": 157.9740909090909,
+        "balance": 2557.585909090909,
+        "foodOver": 0.0,
+        "saving": -157.9740909090909,
+        "certain": 21.0,
+        "income": 0.0,
+        "categories": [
+          63.0,
+          0.0,
+          36.20034090909091,
+          21.0,
+          22.081818181818186,
+          0.0,
+          15.691931818181816,
+          0.0,
+          0.0
+        ],
+        "low": 2499.4746731358528,
+        "high": 2615.697145045965,
+        "risk": 0.0,
+        "inferMs": 0.21220000053290278
+      },
+      {
+        "h": 30,
+        "best": "Ridge",
+        "scores": {
+          "V1": {
+            "validation": {
+              "n": 8,
+              "mae": 97.58215282486827,
+              "rmse": 102.02618628064992,
+              "wape": 0.20009053461188098,
+              "coverage": 1.0,
+              "intervalN": 1
+            },
+            "test": {
+              "n": 4,
+              "mae": 79.06609848484632,
+              "rmse": 102.83643412533516,
+              "wape": 0.13815619302081378,
+              "coverage": 0.75,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 348,
+                "date": "2026-05-31",
+                "actual": 553.7999999999997,
+                "estimate": 489.971590909091,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 362,
+                "date": "2026-06-14",
+                "actual": 605.4000000000003,
+                "estimate": 452.38314606741574,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 376,
+                "date": "2026-06-28",
+                "actual": 405.94000000000005,
+                "estimate": 533.9214285714286,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 390,
+                "date": "2026-07-12",
+                "actual": 454.4700000000003,
+                "estimate": 513.54,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 404,
+                "date": "2026-07-26",
+                "actual": 447.91000000000065,
+                "estimate": 535.6159090909091,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 418,
+                "date": "2026-08-09",
+                "actual": 421.8700000000006,
+                "estimate": 532.3179775280898,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 432,
+                "date": "2026-08-23",
+                "actual": 412.62999999999965,
+                "estimate": 508.12840909090914,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 446,
+                "date": "2026-09-06",
+                "actual": 599.4999999999998,
+                "estimate": 516.3917647058823,
+                "split": "validation",
+                "low": 363.37491077329776,
+                "high": 669.4086186384669
+              },
+              {
+                "origin": 476,
+                "date": "2026-10-06",
+                "actual": 553.0199999999977,
+                "estimate": 492.70227272727277,
+                "split": "test",
+                "low": 364.72084415584425,
+                "high": 620.6837012987013
+              },
+              {
+                "origin": 490,
+                "date": "2026-10-20",
+                "actual": 520.599999999996,
+                "estimate": 482.80333333333334,
+                "split": "test",
+                "low": 354.8219047619048,
+                "high": 610.7847619047618
+              },
+              {
+                "origin": 504,
+                "date": "2026-11-03",
+                "actual": 528.1099999999974,
+                "estimate": 501.01,
+                "split": "test",
+                "low": 373.02857142857147,
+                "high": 628.9914285714285
+              },
+              {
+                "origin": 518,
+                "date": "2026-11-17",
+                "actual": 687.4500000000003,
+                "estimate": 496.40000000000003,
+                "split": "test",
+                "low": 368.4185714285715,
+                "high": 624.3814285714286
+              }
+            ],
+            "trainMs": 0.010100000508828089,
+            "inferMs": 0.8515000008628704
+          },
+          "Saisonnier": {
+            "validation": {
+              "n": 8,
+              "mae": 174.8574999999998,
+              "rmse": 301.97550699518655,
+              "wape": 0.3585423117144082,
+              "coverage": 1.0,
+              "intervalN": 1
+            },
+            "test": {
+              "n": 4,
+              "mae": 386.2100000000004,
+              "rmse": 443.94684839516646,
+              "wape": 0.6748442673795889,
+              "coverage": 0.5,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 348,
+                "date": "2026-05-31",
+                "actual": 553.7999999999997,
+                "estimate": 571.64,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 362,
+                "date": "2026-06-14",
+                "actual": 605.4000000000003,
+                "estimate": 345.38,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 376,
+                "date": "2026-06-28",
+                "actual": 405.94000000000005,
+                "estimate": 1200.48,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 390,
+                "date": "2026-07-12",
+                "actual": 454.4700000000003,
+                "estimate": 483.48999999999995,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 404,
+                "date": "2026-07-26",
+                "actual": 447.91000000000065,
+                "estimate": 516.53,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 418,
+                "date": "2026-08-09",
+                "actual": 421.8700000000006,
+                "estimate": 474.54999999999995,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 432,
+                "date": "2026-08-23",
+                "actual": 412.62999999999965,
+                "estimate": 381.3599999999999,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 446,
+                "date": "2026-09-06",
+                "actual": 599.4999999999998,
+                "estimate": 454.63,
+                "split": "validation",
+                "low": 0,
+                "high": 1249.17
+              },
+              {
+                "origin": 476,
+                "date": "2026-10-06",
+                "actual": 553.0199999999977,
+                "estimate": 1312.9,
+                "split": "test",
+                "low": 1052.8799999999997,
+                "high": 1572.9200000000005
+              },
+              {
+                "origin": 490,
+                "date": "2026-10-20",
+                "actual": 520.599999999996,
+                "estimate": 319.54,
+                "split": "test",
+                "low": 59.5199999999997,
+                "high": 579.5600000000004
+              },
+              {
+                "origin": 504,
+                "date": "2026-11-03",
+                "actual": 528.1099999999974,
+                "estimate": 815.4300000000001,
+                "split": "test",
+                "low": 555.4099999999997,
+                "high": 1075.4500000000003
+              },
+              {
+                "origin": 518,
+                "date": "2026-11-17",
+                "actual": 687.4500000000003,
+                "estimate": 390.87,
+                "split": "test",
+                "low": 0,
+                "high": 1150.7500000000023
+              }
+            ],
+            "trainMs": 0.009100000170292333,
+            "inferMs": 0.3448999996180646
+          },
+          "Ridge": {
+            "validation": {
+              "n": 8,
+              "mae": 69.08971804353416,
+              "rmse": 88.05563661433357,
+              "wape": 0.14166728463477649,
+              "coverage": 1.0,
+              "intervalN": 1
+            },
+            "test": {
+              "n": 4,
+              "mae": 120.66217444937627,
+              "rmse": 136.5801219074406,
+              "wape": 0.21083912046999664,
+              "coverage": 0.75,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 348,
+                "date": "2026-05-31",
+                "actual": 553.7999999999997,
+                "estimate": 503.87654274389763,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 362,
+                "date": "2026-06-14",
+                "actual": 605.4000000000003,
+                "estimate": 440.42776848898876,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 376,
+                "date": "2026-06-28",
+                "actual": 405.94000000000005,
+                "estimate": 427.0487060450582,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 390,
+                "date": "2026-07-12",
+                "actual": 454.4700000000003,
+                "estimate": 379.9304487650942,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 404,
+                "date": "2026-07-26",
+                "actual": 447.91000000000065,
+                "estimate": 470.60498818271935,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 418,
+                "date": "2026-08-09",
+                "actual": 421.8700000000006,
+                "estimate": 446.1601826716645,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 432,
+                "date": "2026-08-23",
+                "actual": 412.62999999999965,
+                "estimate": 454.6992086447117,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 446,
+                "date": "2026-09-06",
+                "actual": 599.4999999999998,
+                "estimate": 446.38058119789906,
+                "split": "validation",
+                "low": 281.4083496868875,
+                "high": 611.3528127089106
+              },
+              {
+                "origin": 476,
+                "date": "2026-10-06",
+                "actual": 553.0199999999977,
+                "estimate": 440.517423131067,
+                "split": "test",
+                "low": 287.3980043289663,
+                "high": 593.6368419331677
+              },
+              {
+                "origin": 490,
+                "date": "2026-10-20",
+                "actual": 520.599999999996,
+                "estimate": 416.15294580526455,
+                "split": "test",
+                "low": 263.03352700316384,
+                "high": 569.2723646073653
+              },
+              {
+                "origin": 504,
+                "date": "2026-11-03",
+                "actual": 528.1099999999974,
+                "estimate": 484.0087196786458,
+                "split": "test",
+                "low": 330.88930087654506,
+                "high": 637.1281384807464
+              },
+              {
+                "origin": 518,
+                "date": "2026-11-17",
+                "actual": 687.4500000000003,
+                "estimate": 465.852213587509,
+                "split": "test",
+                "low": 312.7327947854083,
+                "high": 618.9716323896098
+              }
+            ],
+            "trainMs": 34.28200000416837,
+            "inferMs": 0.5133999948156998
+          },
+          "Boosting": {
+            "validation": {
+              "n": 8,
+              "mae": 68.65398127772261,
+              "rmse": 95.21594453006416,
+              "wape": 0.14077381385249355,
+              "coverage": 1.0,
+              "intervalN": 1
+            },
+            "test": {
+              "n": 4,
+              "mae": 74.12823344165953,
+              "rmse": 100.49643867556159,
+              "wape": 0.12952801167520214,
+              "coverage": 0.75,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 348,
+                "date": "2026-05-31",
+                "actual": 553.7999999999997,
+                "estimate": 460.36616844586314,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 362,
+                "date": "2026-06-14",
+                "actual": 605.4000000000003,
+                "estimate": 409.87496224722923,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 376,
+                "date": "2026-06-28",
+                "actual": 405.94000000000005,
+                "estimate": 445.0358157276138,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 390,
+                "date": "2026-07-12",
+                "actual": 454.4700000000003,
+                "estimate": 454.68257866455525,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 404,
+                "date": "2026-07-26",
+                "actual": 447.91000000000065,
+                "estimate": 478.41323652822797,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 418,
+                "date": "2026-08-09",
+                "actual": 421.8700000000006,
+                "estimate": 442.5532236580021,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 432,
+                "date": "2026-08-23",
+                "actual": 412.62999999999965,
+                "estimate": 433.2166129541651,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 446,
+                "date": "2026-09-06",
+                "actual": 599.4999999999998,
+                "estimate": 450.3084866176895,
+                "split": "validation",
+                "low": 254.7834488649184,
+                "high": 645.8335243704605
+              },
+              {
+                "origin": 476,
+                "date": "2026-10-06",
+                "actual": 553.0199999999977,
+                "estimate": 486.28140780080855,
+                "split": "test",
+                "low": 337.08989441849826,
+                "high": 635.4729211831188
+              },
+              {
+                "origin": 490,
+                "date": "2026-10-20",
+                "actual": 520.599999999996,
+                "estimate": 502.2037003875871,
+                "split": "test",
+                "low": 353.0121870052768,
+                "high": 651.3952137698974
+              },
+              {
+                "origin": 504,
+                "date": "2026-11-03",
+                "actual": 528.1099999999974,
+                "estimate": 503.8621691763274,
+                "split": "test",
+                "low": 354.67065579401714,
+                "high": 653.0536825586378
+              },
+              {
+                "origin": 518,
+                "date": "2026-11-17",
+                "actual": 687.4500000000003,
+                "estimate": 500.3197888686302,
+                "split": "test",
+                "low": 351.1282754863199,
+                "high": 649.5113022509405
+              }
+            ],
+            "trainMs": 1420.7918000065547,
+            "inferMs": 4.708700002083788
+          }
+        },
+        "trainMs": 5.967799999780254,
+        "rows": 2205,
+        "radius": 153.1194188021007,
+        "eligible": true,
+        "level": 2,
+        "amount": 965.9252626808545,
+        "balance": 2788.6347373191456,
+        "foodOver": -4.296752423236512,
+        "saving": 73.07473731914547,
+        "certain": 521.5,
+        "income": 1039.0,
+        "categories": [
+          265.7032475767635,
+          492.0,
+          60.32148890236198,
+          29.5,
+          83.13831759051104,
+          0.0,
+          35.26220861121803,
+          0.0,
+          0.0
+        ],
+        "low": 2635.5153185170448,
+        "high": 2941.7541561212465,
+        "risk": 0.0,
+        "inferMs": 0.11190000077476725
+      },
+      {
+        "h": 90,
+        "best": "V1",
+        "scores": {
+          "V1": {
+            "validation": {
+              "n": 8,
+              "mae": 153.12186991004478,
+              "rmse": 165.84887483694655,
+              "wape": 0.106457353553433,
+              "coverage": null,
+              "intervalN": 0
+            },
+            "test": {
+              "n": 4,
+              "mae": 128.60098566680114,
+              "rmse": 187.82161421300816,
+              "wape": 0.07674646746165777,
+              "coverage": 0.75,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 228,
+                "date": "2026-01-31",
+                "actual": 1513.9100000000003,
+                "estimate": 1315.5573033707865,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 242,
+                "date": "2026-02-14",
+                "actual": 1511.2199999999996,
+                "estimate": 1329.78,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 256,
+                "date": "2026-02-28",
+                "actual": 1391.179999999999,
+                "estimate": 1475.87,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 270,
+                "date": "2026-03-14",
+                "actual": 1255.5199999999988,
+                "estimate": 1529.7599999999998,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 284,
+                "date": "2026-03-28",
+                "actual": 1481.3499999999997,
+                "estimate": 1585.344827586207,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 298,
+                "date": "2026-04-11",
+                "actual": 1428.4399999999998,
+                "estimate": 1578.0988636363636,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 312,
+                "date": "2026-04-25",
+                "actual": 1475.7099999999996,
+                "estimate": 1541.3200000000002,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 326,
+                "date": "2026-05-09",
+                "actual": 1449.39,
+                "estimate": 1616.3785714285714,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 416,
+                "date": "2026-08-07",
+                "actual": 1596.9199999999983,
+                "estimate": 1589.6793103448274,
+                "split": "test",
+                "low": 1391.3266137156136,
+                "high": 1788.0320069740412
+              },
+              {
+                "origin": 430,
+                "date": "2026-08-21",
+                "actual": 1589.639999999995,
+                "estimate": 1540.92,
+                "split": "test",
+                "low": 1342.5673033707862,
+                "high": 1739.272696629214
+              },
+              {
+                "origin": 444,
+                "date": "2026-09-04",
+                "actual": 1666.5999999999947,
+                "estimate": 1566.9867469879518,
+                "split": "test",
+                "low": 1368.634050358738,
+                "high": 1765.3394436171657
+              },
+              {
+                "origin": 458,
+                "date": "2026-09-18",
+                "actual": 1849.479999999996,
+                "estimate": 1490.65,
+                "split": "test",
+                "low": 1292.2973033707863,
+                "high": 1689.002696629214
+              }
+            ],
+            "trainMs": 0.015499990695388988,
+            "inferMs": 1.4147000001685228
+          },
+          "Saisonnier": {
+            "validation": {
+              "n": 8,
+              "mae": 385.4337499999996,
+              "rmse": 466.3725246114952,
+              "wape": 0.26797123767676606,
+              "coverage": null,
+              "intervalN": 0
+            },
+            "test": {
+              "n": 4,
+              "mae": 365.5924999999959,
+              "rmse": 436.68448870437015,
+              "wape": 0.21817821037680482,
+              "coverage": 1.0,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 228,
+                "date": "2026-01-31",
+                "actual": 1513.9100000000003,
+                "estimate": 1147.7900000000004,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 242,
+                "date": "2026-02-14",
+                "actual": 1511.2199999999996,
+                "estimate": 644.9900000000002,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 256,
+                "date": "2026-02-28",
+                "actual": 1391.179999999999,
+                "estimate": 1002.8600000000006,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 270,
+                "date": "2026-03-14",
+                "actual": 1255.5199999999988,
+                "estimate": 1912.9499999999994,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 284,
+                "date": "2026-03-28",
+                "actual": 1481.3499999999997,
+                "estimate": 1097.6999999999998,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 298,
+                "date": "2026-04-11",
+                "actual": 1428.4399999999998,
+                "estimate": 1467.4099999999994,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 312,
+                "date": "2026-04-25",
+                "actual": 1475.7099999999996,
+                "estimate": 1125.1700000000005,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 326,
+                "date": "2026-05-09",
+                "actual": 1449.39,
+                "estimate": 1481.6000000000001,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 416,
+                "date": "2026-08-07",
+                "actual": 1596.9199999999983,
+                "estimate": 1132.4299999999998,
+                "split": "test",
+                "low": 474.9999999999993,
+                "high": 1789.8600000000004
+              },
+              {
+                "origin": 430,
+                "date": "2026-08-21",
+                "actual": 1589.639999999995,
+                "estimate": 1248.4500000000007,
+                "split": "test",
+                "low": 591.0200000000002,
+                "high": 1905.8800000000012
+              },
+              {
+                "origin": 444,
+                "date": "2026-09-04",
+                "actual": 1666.5999999999947,
+                "estimate": 1666.1199999999994,
+                "split": "test",
+                "low": 1008.6899999999989,
+                "high": 2323.55
+              },
+              {
+                "origin": 458,
+                "date": "2026-09-18",
+                "actual": 1849.479999999996,
+                "estimate": 1193.2700000000004,
+                "split": "test",
+                "low": 535.8399999999999,
+                "high": 1850.700000000001
+              }
+            ],
+            "trainMs": 0.015699988580308855,
+            "inferMs": 0.7564000115962699
+          },
+          "Ridge": {
+            "validation": {
+              "n": 8,
+              "mae": 228.58221133815874,
+              "rmse": 250.96601234656313,
+              "wape": 0.15892084718366922,
+              "coverage": null,
+              "intervalN": 0
+            },
+            "test": {
+              "n": 4,
+              "mae": 341.11211494485275,
+              "rmse": 356.8534097457412,
+              "wape": 0.2035688116591991,
+              "coverage": 0.5,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 228,
+                "date": "2026-01-31",
+                "actual": 1513.9100000000003,
+                "estimate": 1073.4842454746706,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 242,
+                "date": "2026-02-14",
+                "actual": 1511.2199999999996,
+                "estimate": 1228.8693372521418,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 256,
+                "date": "2026-02-28",
+                "actual": 1391.179999999999,
+                "estimate": 1290.5573944665248,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 270,
+                "date": "2026-03-14",
+                "actual": 1255.5199999999988,
+                "estimate": 1500.109189502781,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 284,
+                "date": "2026-03-28",
+                "actual": 1481.3499999999997,
+                "estimate": 1709.4095984044934,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 298,
+                "date": "2026-04-11",
+                "actual": 1428.4399999999998,
+                "estimate": 1677.1337668178876,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 312,
+                "date": "2026-04-25",
+                "actual": 1475.7099999999996,
+                "estimate": 1672.722768998566,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 326,
+                "date": "2026-05-09",
+                "actual": 1449.39,
+                "estimate": 1536.2933441748785,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 416,
+                "date": "2026-08-07",
+                "actual": 1596.9199999999983,
+                "estimate": 1315.2826072470436,
+                "split": "test",
+                "low": 1032.9319444991859,
+                "high": 1597.6332699949014
+              },
+              {
+                "origin": 430,
+                "date": "2026-08-21",
+                "actual": 1589.639999999995,
+                "estimate": 1344.0940240046384,
+                "split": "test",
+                "low": 1061.7433612567806,
+                "high": 1626.4446867524962
+              },
+              {
+                "origin": 444,
+                "date": "2026-09-04",
+                "actual": 1666.5999999999947,
+                "estimate": 1346.0963506740875,
+                "split": "test",
+                "low": 1063.7456879262297,
+                "high": 1628.4470134219453
+              },
+              {
+                "origin": 458,
+                "date": "2026-09-18",
+                "actual": 1849.479999999996,
+                "estimate": 1332.7185582948034,
+                "split": "test",
+                "low": 1050.3678955469456,
+                "high": 1615.0692210426612
+              }
+            ],
+            "trainMs": 43.60189999715658,
+            "inferMs": 0.7336000016948674
+          },
+          "Boosting": {
+            "validation": {
+              "n": 8,
+              "mae": 169.73695081817095,
+              "rmse": 205.4131423038786,
+              "wape": 0.1180089205738358,
+              "coverage": null,
+              "intervalN": 0
+            },
+            "test": {
+              "n": 4,
+              "mae": 327.234016135296,
+              "rmse": 348.19546062023517,
+              "wape": 0.19528664295578863,
+              "coverage": 0.5,
+              "intervalN": 4
+            },
+            "points": [
+              {
+                "origin": 228,
+                "date": "2026-01-31",
+                "actual": 1513.9100000000003,
+                "estimate": 1229.535686062647,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 242,
+                "date": "2026-02-14",
+                "actual": 1511.2199999999996,
+                "estimate": 1115.996779494872,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 256,
+                "date": "2026-02-28",
+                "actual": 1391.179999999999,
+                "estimate": 1252.7019789577482,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 270,
+                "date": "2026-03-14",
+                "actual": 1255.5199999999988,
+                "estimate": 1296.6892414716153,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 284,
+                "date": "2026-03-28",
+                "actual": 1481.3499999999997,
+                "estimate": 1387.9939540291418,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 298,
+                "date": "2026-04-11",
+                "actual": 1428.4399999999998,
+                "estimate": 1397.0210528084542,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 312,
+                "date": "2026-04-25",
+                "actual": 1475.7099999999996,
+                "estimate": 1292.027427717446,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 326,
+                "date": "2026-05-09",
+                "actual": 1449.39,
+                "estimate": 1259.1967558559375,
+                "split": "validation",
+                "low": null,
+                "high": null
+              },
+              {
+                "origin": 416,
+                "date": "2026-08-07",
+                "actual": 1596.9199999999983,
+                "estimate": 1330.9298893481937,
+                "split": "test",
+                "low": 1046.5555754108404,
+                "high": 1615.304203285547
+              },
+              {
+                "origin": 430,
+                "date": "2026-08-21",
+                "actual": 1589.639999999995,
+                "estimate": 1389.777627001938,
+                "split": "test",
+                "low": 1105.4033130645848,
+                "high": 1674.1519409392913
+              },
+              {
+                "origin": 444,
+                "date": "2026-09-04",
+                "actual": 1666.5999999999947,
+                "estimate": 1342.191226332641,
+                "split": "test",
+                "low": 1057.8169123952878,
+                "high": 1626.5655402699942
+              },
+              {
+                "origin": 458,
+                "date": "2026-09-18",
+                "actual": 1849.479999999996,
+                "estimate": 1330.8051927760273,
+                "split": "test",
+                "low": 1046.430878838674,
+                "high": 1615.1795067133805
+              }
+            ],
+            "trainMs": 856.1177999981737,
+            "inferMs": 3.7579000054392964
+          }
+        },
+        "trainMs": 0.01670000347075984,
+        "rows": 90,
+        "radius": 198.35269662921382,
+        "eligible": true,
+        "level": 1,
+        "amount": 3325.5954545454547,
+        "balance": 2506.964545454545,
+        "foodOver": 0.0,
+        "saving": -208.5954545454547,
+        "certain": 1564.5,
+        "income": 3117.0,
+        "categories": [
+          810.0,
+          1476.0,
+          465.4329545454546,
+          88.5,
+          283.90909090909093,
+          0.0,
+          201.7534090909091,
+          0.0,
+          0.0
+        ],
+        "low": 2308.611848825331,
+        "high": 2705.3172420837586,
+        "risk": 0.0,
+        "inferMs": 0.13300000136950985
+      }
+    ],
+    "drift": [
+      {
+        "cat": 2,
+        "old": 64.66,
+        "new": 225.56
+      },
+      {
+        "cat": 6,
+        "old": 41.55,
+        "new": 70.93
+      }
+    ],
+    "unusual": [
+      {
+        "day": 518,
+        "score": -0.002420643827333313
+      },
+      {
+        "day": 522,
+        "score": -0.1571453643727566
+      },
+      {
+        "day": 523,
+        "score": -0.23668750541800598
+      },
+      {
+        "day": 526,
+        "score": -0.10091821930552414
+      },
+      {
+        "day": 529,
+        "score": -0.21041217172459414
+      },
+      {
+        "day": 534,
+        "score": -0.039721635174353453
+      },
+      {
+        "day": 537,
+        "score": -0.12895912052624203
+      },
+      {
+        "day": 541,
+        "score": -0.1569006740046036
+      }
+    ],
+    "features": [
+      "Jour de semaine",
+      "Jour du mois",
+      "Début du mois",
+      "Fin du mois",
+      "Mois · sinus",
+      "Mois · cosinus",
+      "Moyenne 7 j",
+      "Moyenne 14 j",
+      "Moyenne 30 j",
+      "Variance 30 j",
+      "Volatilité 14 j",
+      "Tendance",
+      "Même jour",
+      "Fréquence",
+      "Débits fixes passés",
+      "Entrées passées",
+      "Alimentation",
+      "Logement",
+      "Transport",
+      "Abonnement",
+      "Loisirs",
+      "Santé",
+      "Études",
+      "Salaire",
+      "Autre"
+    ],
+    "version": "finance-direct-2.0",
+    "seed": 2741
+  },
+  "plans": [
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1792410,
+        "splits": 2,
+        "violations": [],
+        "ms": 3.564300000000003
+      },
+      "v2": {
+        "n": 7,
+        "delay": 2895,
+        "valid": 1,
+        "blocks": 11,
+        "objective": 2257010,
+        "splits": 4,
+        "violations": [],
+        "solverValue": 2257010.0,
+        "slack": 0.0,
+        "ms": 1332.288300000073,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 6,
+      "v1": {
+        "n": 3,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 4,
+        "objective": 1075780,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.33389999999999986
+      },
+      "v2": {
+        "n": 6,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1552780,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1552780.0,
+        "slack": 0.0,
+        "ms": 367.7155000004859,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 4,
+      "v1": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 834695,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.1839000000000226
+      },
+      "v2": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 835045,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 835045.0,
+        "slack": 0.0,
+        "ms": 1324.7684000016307,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 3,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 952695,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.3032000000000039
+      },
+      "v2": {
+        "n": 4,
+        "delay": 4145,
+        "valid": 1,
+        "blocks": 9,
+        "objective": 1293975,
+        "splits": 5,
+        "violations": [],
+        "solverValue": 1293975.0,
+        "slack": 0.0,
+        "ms": 1343.5227000009036,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 4,
+      "v1": {
+        "n": 2,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 4,
+        "objective": 235660,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.22889999999998167
+      },
+      "v2": {
+        "n": 4,
+        "delay": 1395,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 468075,
+        "splits": 2,
+        "violations": [],
+        "solverValue": 468075.0,
+        "slack": 0.0,
+        "ms": 764.8474999987229,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 8,
+      "v1": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 9,
+        "objective": 1190415,
+        "splits": 4,
+        "violations": [],
+        "ms": 0.35419999999999163
+      },
+      "v2": {
+        "n": 6,
+        "delay": 4165,
+        "valid": 1,
+        "blocks": 9,
+        "objective": 1653970,
+        "splits": 3,
+        "violations": [],
+        "solverValue": 1653970.0,
+        "slack": 0.0,
+        "ms": 1362.593999998353,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 6,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1792665,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.28190000000000737
+      },
+      "v2": {
+        "n": 7,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1911900,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1911900.0,
+        "slack": 0.0,
+        "ms": 1308.3144999982323,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 6,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1311430,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.5061999999999784
+      },
+      "v2": {
+        "n": 7,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1431695,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1431695.0,
+        "slack": 0.0,
+        "ms": 716.8412999999418,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 5,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1192710,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.47390000000001464
+      },
+      "v2": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1192700,
+        "splits": 2,
+        "violations": [],
+        "solverValue": 1192700.0,
+        "slack": 0.0,
+        "ms": 560.4237000006833,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 4,
+      "v1": {
+        "n": 3,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 953690,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.39599999999995816
+      },
+      "v2": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 1074950,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1074950.0,
+        "slack": 0.0,
+        "ms": 1317.944999998872,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 4,
+      "v1": {
+        "n": 3,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 4,
+        "objective": 835695,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.16030000000000655
+      },
+      "v2": {
+        "n": 4,
+        "delay": 15,
+        "valid": 1,
+        "blocks": 4,
+        "objective": 955800,
+        "splits": 0,
+        "violations": [],
+        "solverValue": 955800.0,
+        "slack": 0.0,
+        "ms": 113.2848000015656,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 7,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1551660,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.3492999999999711
+      },
+      "v2": {
+        "n": 7,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1552925,
+        "splits": 0,
+        "violations": [],
+        "solverValue": 1552925.0,
+        "slack": 0.0,
+        "ms": 1324.08310000028,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 834710,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.2696000000000254
+      },
+      "v2": {
+        "n": 7,
+        "delay": 2730,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1300810,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1300810.0,
+        "slack": 0.0,
+        "ms": 1227.2651999992377,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 7,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 10,
+        "objective": 2029790,
+        "splits": 3,
+        "violations": [],
+        "ms": 0.35410000000001673
+      },
+      "v2": {
+        "n": 7,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 2031980,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 2031980.0,
+        "slack": 0.0,
+        "ms": 1326.1634999980743,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 4,
+      "v1": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 1193610,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.12309999999996535
+      },
+      "v2": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 4,
+        "objective": 1195770,
+        "splits": 0,
+        "violations": [],
+        "solverValue": 1195770.0,
+        "slack": 0.0,
+        "ms": 953.8748999984819,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 6,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 9,
+        "objective": 1190485,
+        "splits": 4,
+        "violations": [],
+        "ms": 0.17079999999998563
+      },
+      "v2": {
+        "n": 5,
+        "delay": 1325,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1306245,
+        "splits": 3,
+        "violations": [],
+        "solverValue": 1306245.0,
+        "slack": 0.0,
+        "ms": 1329.4153999995615,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 4,
+      "v1": {
+        "n": 3,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 4,
+        "objective": 1075800,
+        "splits": 0,
+        "violations": [],
+        "ms": 0.14389999999997372
+      },
+      "v2": {
+        "n": 4,
+        "delay": 1245,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 1189950,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1189950.0,
+        "slack": 0.0,
+        "ms": 1314.3810000001395,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 8,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 9,
+        "objective": 1070785,
+        "splits": 4,
+        "violations": [],
+        "ms": 0.25649999999996
+      },
+      "v2": {
+        "n": 7,
+        "delay": 6705,
+        "valid": 1,
+        "blocks": 10,
+        "objective": 1642835,
+        "splits": 3,
+        "violations": [],
+        "solverValue": 1642835.0,
+        "slack": 0.0,
+        "ms": 1277.0500000005995,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 4,
+      "v1": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 833620,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.19999999999998863
+      },
+      "v2": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 834975,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 834975.0,
+        "slack": 0.0,
+        "ms": 1223.2296999973187,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 8,
+      "v1": {
+        "n": 6,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1672630,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.28160000000002583
+      },
+      "v2": {
+        "n": 8,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1911900,
+        "splits": 0,
+        "violations": [],
+        "solverValue": 1911900.0,
+        "slack": 0.0,
+        "ms": 1329.0472999979102,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 5,
+      "v1": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1191690,
+        "splits": 3,
+        "violations": [],
+        "ms": 0.20810000000000173
+      },
+      "v2": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 1433945,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1433945.0,
+        "slack": 0.0,
+        "ms": 1318.9646000028006,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 5,
+      "v1": {
+        "n": 3,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 954540,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.3301000000000158
+      },
+      "v2": {
+        "n": 5,
+        "delay": 1315,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 1428585,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1428585.0,
+        "slack": 0.0,
+        "ms": 655.1815999991959,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 6,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1431650,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.19810000000001082
+      },
+      "v2": {
+        "n": 6,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1431855,
+        "splits": 2,
+        "violations": [],
+        "solverValue": 1431855.0,
+        "slack": 0.0,
+        "ms": 1325.0431000014942,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 6,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 9,
+        "objective": 1190520,
+        "splits": 3,
+        "violations": [],
+        "ms": 0.22690000000000055
+      },
+      "v2": {
+        "n": 6,
+        "delay": 15,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 1433715,
+        "splits": 0,
+        "violations": [],
+        "solverValue": 1433715.0,
+        "slack": 0.0,
+        "ms": 349.14909999861266,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 8,
+      "v1": {
+        "n": 3,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 954450,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.23090000000001965
+      },
+      "v2": {
+        "n": 7,
+        "delay": 2705,
+        "valid": 1,
+        "blocks": 11,
+        "objective": 1777680,
+        "splits": 4,
+        "violations": [],
+        "solverValue": 1777680.0,
+        "slack": 0.0,
+        "ms": 1333.3139999995183,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 8,
+      "v1": {
+        "n": 7,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1551810,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.24750000000000227
+      },
+      "v2": {
+        "n": 8,
+        "delay": 2715,
+        "valid": 1,
+        "blocks": 9,
+        "objective": 1660000,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1660000.0,
+        "slack": 0.0,
+        "ms": 1323.8051000007545,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 6,
+      "v1": {
+        "n": 6,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1672525,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.16430000000002565
+      },
+      "v2": {
+        "n": 6,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 1673925,
+        "splits": 0,
+        "violations": [],
+        "solverValue": 1673925.0,
+        "slack": 0.0,
+        "ms": 1325.887300001341,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 5,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 1313840,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.1400000000000432
+      },
+      "v2": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 1314995,
+        "splits": 0,
+        "violations": [],
+        "solverValue": 1314995.0,
+        "slack": 0.0,
+        "ms": 209.500000000844,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 952670,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.41339999999996735
+      },
+      "v2": {
+        "n": 6,
+        "delay": 4130,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1295365,
+        "splits": 2,
+        "violations": [],
+        "solverValue": 1295365.0,
+        "slack": 0.0,
+        "ms": 1332.9668999977002,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 3,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1071370,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.214999999999975
+      },
+      "v2": {
+        "n": 7,
+        "delay": 4024,
+        "valid": 1,
+        "blocks": 12,
+        "objective": 2131448,
+        "splits": 5,
+        "violations": [],
+        "solverValue": 2131448.0,
+        "slack": 0.0,
+        "ms": 1335.869400001684,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 3,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 594680,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.7275000000000205
+      },
+      "v2": {
+        "n": 7,
+        "delay": 2750,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1420920,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1420920.0,
+        "slack": 0.0,
+        "ms": 579.742999998416,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 5,
+      "v1": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 4,
+        "objective": 715860,
+        "splits": 0,
+        "violations": [],
+        "ms": 0.148399999999981
+      },
+      "v2": {
+        "n": 5,
+        "delay": 1305,
+        "valid": 1,
+        "blocks": 5,
+        "objective": 829680,
+        "splits": 0,
+        "violations": [],
+        "solverValue": 829680.0,
+        "slack": 0.0,
+        "ms": 111.32910000014817,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 8,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1072500,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.19530000000003156
+      },
+      "v2": {
+        "n": 8,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 10,
+        "objective": 1669465,
+        "splits": 2,
+        "violations": [],
+        "solverValue": 1669465.0,
+        "slack": 0.0,
+        "ms": 1331.7790000000969,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 4,
+      "v1": {
+        "n": 1,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 3,
+        "objective": 356600,
+        "splits": 1,
+        "violations": [],
+        "ms": 0.1623000000000161
+      },
+      "v2": {
+        "n": 4,
+        "delay": 2710,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 1302940,
+        "splits": 2,
+        "violations": [],
+        "solverValue": 1302940.0,
+        "slack": 0.0,
+        "ms": 386.934599999222,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 5,
+      "v1": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 952670,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.2746999999999957
+      },
+      "v2": {
+        "n": 5,
+        "delay": 1280,
+        "valid": 1,
+        "blocks": 6,
+        "objective": 1188705,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1188705.0,
+        "slack": 0.0,
+        "ms": 276.6173999989405,
+        "status": "OPTIMAL"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 6,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 10,
+        "objective": 2029695,
+        "splits": 4,
+        "violations": [],
+        "ms": 0.3661000000000172
+      },
+      "v2": {
+        "n": 6,
+        "delay": 2540,
+        "valid": 1,
+        "blocks": 11,
+        "objective": 2018285,
+        "splits": 5,
+        "violations": [],
+        "solverValue": 2018285.0,
+        "slack": 0.0,
+        "ms": 1117.4195999992662,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 8,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1551655,
+        "splits": 3,
+        "violations": [],
+        "ms": 0.39400000000000546
+      },
+      "v2": {
+        "n": 8,
+        "delay": 1255,
+        "valid": 1,
+        "blocks": 11,
+        "objective": 2143775,
+        "splits": 3,
+        "violations": [],
+        "solverValue": 2143775.0,
+        "slack": 0.0,
+        "ms": 1342.0361000025878,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 8,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1192525,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.4175000000000182
+      },
+      "v2": {
+        "n": 8,
+        "delay": 1450,
+        "valid": 1,
+        "blocks": 12,
+        "objective": 1541810,
+        "splits": 4,
+        "violations": [],
+        "solverValue": 1541810.0,
+        "slack": 0.0,
+        "ms": 1176.5472000006412,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 7,
+      "v1": {
+        "n": 5,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 7,
+        "objective": 1432550,
+        "splits": 2,
+        "violations": [],
+        "ms": 0.19300000000004047
+      },
+      "v2": {
+        "n": 7,
+        "delay": 1305,
+        "valid": 1,
+        "blocks": 8,
+        "objective": 1786380,
+        "splits": 1,
+        "violations": [],
+        "solverValue": 1786380.0,
+        "slack": 0.0,
+        "ms": 1298.4217000011995,
+        "status": "FEASIBLE"
+      }
+    },
+    {
+      "tasks": 4,
+      "v1": {
+        "n": 2,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 3,
+        "objective": 476740,
+        "splits": 0,
+        "violations": [],
+        "ms": 0.13709999999997535
+      },
+      "v2": {
+        "n": 4,
+        "delay": 0,
+        "valid": 1,
+        "blocks": 4,
+        "objective": 835930,
+        "splits": 0,
+        "violations": [],
+        "solverValue": 835930.0,
+        "slack": 0.0,
+        "ms": 101.2153000010585,
+        "status": "OPTIMAL"
+      }
+    }
+  ],
+  "v1": {
+    "n": 4.375,
+    "delay": 0,
+    "valid": 1,
+    "blocks": 6.6,
+    "splits": 1.825,
+    "objective": 1157036.875,
+    "ms": 0.3581450000000011
+  },
+  "v2": {
+    "n": 5.85,
+    "delay": 1352.975,
+    "valid": 1,
+    "blocks": 7.5,
+    "splits": 1.65,
+    "objective": 1447867.325,
+    "ms": 1001.2194974999147
+  }
+}

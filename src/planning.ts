@@ -17,7 +17,7 @@ export function cyclic(d: Data, r: Row, seen: string[] = []): boolean {
     return !!q && cyclic(d, q, [...seen, r.id])
   })
 }
-export function plan(
+export function availability(
   d: Data,
   t = today(),
   now = new Date().getHours() * 60 + new Date().getMinutes(),
@@ -50,6 +50,10 @@ export function plan(
     if (p.rest > 0) cut(minutes(p.breakAt), minutes(p.breakAt) + p.rest)
     return slots
   })
+  return {free,dates,busy,p}
+}
+export function plan(d:Data,t=today(),now=new Date().getHours()*60+new Date().getMinutes(),extra:Row[]=[]){
+  const {free,dates,busy,p}=availability(d,t,now,extra)
   const capacity = sum(free, (s) => sum(s, ([a, b]) => b - a))
   const done = new Map<string, number>(),
     blocks: Row[] = [],
