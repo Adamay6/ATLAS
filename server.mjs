@@ -1,4 +1,5 @@
 import http from "node:http"
+import {bridge} from "./ml/bridge.mjs"
 import { readFile, existsSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { execFile } from "node:child_process"
@@ -18,6 +19,7 @@ const open = () => {
     execFile("rundll32.exe", ["url.dll,FileProtocolHandler", base], { windowsHide: true })
 }
 const server = http.createServer((req, res) => {
+  if(req.url?.startsWith("/ml/")) return bridge(req,res,base)
   if (
     !["GET", "HEAD"].includes(req.method) ||
     req.headers.host !== "127.0.0.1:" + port ||
