@@ -11,7 +11,7 @@
 1. Choisir le mode démo. Si une ancienne démo est déjà présente, lire le guide de migration pour conserver sa sauvegarde.
 2. Dans **ML Lab**, sélectionner **Entraîner et comparer**, puis **Mode expert**. Explorer les horizons, les écarts entre validation et test, les résidus, les poids et le registre. Le premier calcul peut prendre plusieurs secondes.
 3. Dans **Carrière**, vérifier les preuves d’un CV fictif et analyser une offre. Comparer les missions avec MiniLM. Consulter **Compétences** pour les manques les plus fréquents.
-4. Dans **Productivité**, consulter **Durées réelles**. Les observations sont volontaires. Ajuster ou refuser la durée avant l’optimisation. Le solver indique quand une solution est prouvée optimale. L’ajout au calendrier est explicite.
+4. Dans **Productivité**, consulter **Durées réelles**. Les observations sont volontaires. Ajuster ou refuser la durée avant l’optimisation. Le solveur indique quand une solution est prouvée optimale. L’ajout au calendrier est explicite.
 5. Dans **Atlas Intelligence**, comparer plusieurs hypothèses avec les mêmes tirages et explorer les points de Pareto. Les résultats dépendent des hypothèses affichées.
 
 La démonstration contient 548 jours de données fictives. Les résultats ne prouvent pas les performances sur un utilisateur réel.
