@@ -1,0 +1,9 @@
+node_modules/
+profil.prive.json
+DEMARRAGE-PRIVE.md
+ATLAS.html
+*.local.*
+captures/
+*.log
+*.zip
+.DS_Store
