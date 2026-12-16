@@ -31,7 +31,13 @@ export function restore(raw: string, mode: Data["mode"]): Data {
     const error = validate(d, r)
     if (error) throw Error(error + " · " + r.title)
   }
-  return d
+  if(d.lab){
+ const a=d.lab
+ if(a.schema!==2||a.mode!==mode||mode==="perso"&&a.annotations||a.obs&&(!Array.isArray(a.obs)||a.obs.some((r:Record<string,unknown>)=>typeof r.date!=="string"||typeof r.group!=="string"||!["hour","actual","estimate","postponed","interruptions"].every(k=>Number.isFinite(r[k]))))||a.cv&&["text","projects","available","contract","location"].some(k=>typeof a.cv[k]!=="string"))throw Error("Extension ML invalide ou incompatible avec cet espace.")
+ // Un import conserve les observations. Les paramètres ajustés sont recalculés sur place.
+ delete a.runs
+ }
+ return d
 }
 export function csv(rows: Row[]) {
   const clean = rows.map(({ doc, ...r }) =>

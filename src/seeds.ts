@@ -1,3 +1,4 @@
+import {synthetic} from "./ml/synthetic.ts"
 import type { Data } from "./core.ts"
 import { add, first, groups, make, month, series, spaces, states, today } from "./core.ts"
 export const simDefaults = {
@@ -114,25 +115,6 @@ export function seed(mode: Data["mode"], info: any = null, t = today()): Data {
       fixed: true,
       freq: "Chaque mois",
     })
-  for (let i = 0; i < 97; i++) {
-    put("tx", i % 3 ? "Marché des Carmes" : "Courses", {
-      date: at(-i),
-      account: a,
-      amount: 6.25 + ((i * 79) % 34) / 10,
-      type: "Dépense",
-      cat: "Alimentation",
-    })
-    if (i % 3 === 0)
-      put("tx", i === 3 ? "Sortie de groupe" : "Cinéma", {
-        date: at(-i),
-        amount: i === 3 ? 73 : 10 + (i % 6),
-        type: "Dépense",
-        cat: "Loisirs",
-        account: a,
-      })
-    if (i % 8 === 0)
-      put("tx", "Transport", { date: at(-i), amount: 14, type: "Dépense", cat: "Transport", account: a })
-  }
   put("tx", "Épargne", { date: at(-8), amount: 120, account: a, to: b, type: "Virement", cat: "Autre" })
   put("sim", "Travail le dimanche", { ...simDefaults })
   put("sim", "Tutorat seul", { ...simDefaults, hours: 0, tutor: 6 })
@@ -302,5 +284,5 @@ export function seed(mode: Data["mode"], info: any = null, t = today()): Data {
     alerts: ["90", "60", "30", "15", "7"],
     todo: "[x] Demander le devis\nArchiver l’attestation",
   })
-  return { version: 1, mode, rows, stamp: 0 }
+  return synthetic({version:1,mode,rows,stamp:0},t)
 }

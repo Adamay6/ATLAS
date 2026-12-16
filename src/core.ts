@@ -1,5 +1,6 @@
 export type Row = { id: string; kind: string; title: string; [key: string]: any }
-export type Data = { version: 1; mode: "demo" | "perso"; rows: Row[]; stamp: number }
+import type {Lab} from "./ml/data.ts"
+export type Data = { lab?:Lab; version: 1; mode: "demo" | "perso"; rows: Row[]; stamp: number }
 export const make = (kind: string, title: string, props: Record<string, any> = {}): Row => ({
   kind,
   title,
