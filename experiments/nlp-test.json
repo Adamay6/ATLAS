@@ -1,0 +1,257 @@
+[
+  [
+    "C’est une alternance SQL. Tenir un tableau de suivi.",
+    [
+      "SQL"
+    ],
+    []
+  ],
+  [
+    "No prior experience with Kubernetes required, Java is mandatory.",
+    [
+      "Java"
+    ],
+    [
+      "Kubernetes"
+    ]
+  ],
+  [
+    "Vous créerez des tableaux de bord en Python. C'est notre stack.",
+    [
+      "Python"
+    ],
+    []
+  ],
+  [
+    "R&D sur la vision par ordinateur avec PyTorch.",
+    [
+      "computer vision",
+      "PyTorch"
+    ],
+    []
+  ],
+  [
+    "No Docker or AWS needed. Linux required.",
+    [
+      "Linux"
+    ],
+    [
+      "Docker",
+      "AWS"
+    ]
+  ],
+  [
+    "K8s souhaité. Azure serait un plus.",
+    [
+      "Kubernetes",
+      "Azure"
+    ],
+    []
+  ],
+  [
+    "Build Power BI dashboards. Tableau is not required.",
+    [
+      "Power BI"
+    ],
+    [
+      "Tableau"
+    ]
+  ],
+  [
+    "Le permis B n’est plus nécessaire. Travail en équipe et autonomie.",
+    [
+      "travail en équipe",
+      "autonomie"
+    ],
+    [
+      "permis B"
+    ]
+  ],
+  [
+    "JavaScript preferred over other languages. SQL optional.",
+    [
+      "JavaScript",
+      "SQL"
+    ],
+    []
+  ],
+  [
+    "Poste en C, exclusivement sur Linux.",
+    [
+      "C",
+      "Linux"
+    ],
+    []
+  ],
+  [
+    "You will go to meetings and excel at documentation.",
+    [],
+    []
+  ],
+  [
+    "C# et C++ sous Windows. Aucune expérience en Java requise.",
+    [
+      "C#",
+      "C++"
+    ],
+    [
+      "Java"
+    ]
+  ],
+  [
+    "Develop in Golang. Docker and Git are required.",
+    [
+      "Go",
+      "Docker",
+      "Git"
+    ],
+    []
+  ],
+  [
+    "Maintenir le tableau de bord. Anglais non exigé.",
+    [],
+    [
+      "anglais"
+    ]
+  ],
+  [
+    "Python, scikit learn et pandas, pas besoin de TensorFlow.",
+    [
+      "Python",
+      "scikit-learn",
+      "pandas"
+    ],
+    [
+      "TensorFlow"
+    ]
+  ],
+  [
+    "French and English. Knowledge of R is a plus.",
+    [
+      "français",
+      "anglais",
+      "R"
+    ],
+    []
+  ],
+  [
+    "Une expérience en apprentissage automatique avec sklearn serait appréciée.",
+    [
+      "Machine learning",
+      "scikit-learn"
+    ],
+    []
+  ],
+  [
+    "Natural language processing with Transformers.",
+    [
+      "NLP",
+      "Transformers"
+    ],
+    []
+  ],
+  [
+    "Aucune connaissance de Git n’est requise. Utilisation de GitHub.",
+    [
+      "GitHub"
+    ],
+    [
+      "Git"
+    ]
+  ],
+  [
+    "React to customer feedback in a timely manner.",
+    [],
+    []
+  ],
+  [
+    "Node.js, React, CI/CD and Amazon Web Services",
+    [
+      "Node.js",
+      "React",
+      "CI/CD",
+      "AWS"
+    ],
+    []
+  ],
+  [
+    "Analyse statistique avec R. SQL obligatoire mais Python non requis.",
+    [
+      "R",
+      "SQL"
+    ],
+    [
+      "Python"
+    ]
+  ],
+  [
+    "No need for previous Docker knowledge. Experience with PostgreSQL.",
+    [
+      "PostgreSQL"
+    ],
+    [
+      "Docker"
+    ]
+  ],
+  [
+    "À Toulouse, un poste de développeur C est ouvert.",
+    [
+      "C"
+    ],
+    []
+  ],
+  [
+    "Communication, autonomie et rigueur attendues.",
+    [
+      "communication",
+      "autonomie",
+      "rigueur"
+    ],
+    []
+  ],
+  [
+    "A team player with attention to detail and knowledge of Google Cloud.",
+    [
+      "travail en équipe",
+      "rigueur",
+      "GCP"
+    ],
+    []
+  ],
+  [
+    "Mise à jour du tableau Excel. Connaissances Oracle.",
+    [
+      "Excel",
+      "Oracle"
+    ],
+    []
+  ],
+  [
+    "Machine learning and deep learning. No NLP required.",
+    [
+      "Machine learning",
+      "Deep learning"
+    ],
+    [
+      "NLP"
+    ]
+  ],
+  [
+    "Poste de recherche sur Java et JavaScript. Docker facultatif.",
+    [
+      "Java",
+      "JavaScript",
+      "Docker"
+    ],
+    []
+  ],
+  [
+    "Python is a must, but knowledge of C++ is not essential.",
+    [
+      "Python"
+    ],
+    [
+      "C++"
+    ]
+  ]
+]

@@ -1,0 +1,97 @@
+[
+  [
+    "C'est un poste Python. Docker non requis. Tableau de bord.",
+    [
+      "Python"
+    ],
+    [
+      "Docker"
+    ]
+  ],
+  [
+    "Nous cherchons JavaScript, pas besoin de Java.",
+    [
+      "JavaScript"
+    ],
+    [
+      "Java"
+    ]
+  ],
+  [
+    "C’est du C++, Kubernetes facultatif.",
+    [
+      "C++",
+      "Kubernetes"
+    ],
+    []
+  ],
+  [
+    "We require SQL but not Docker.",
+    [
+      "SQL"
+    ],
+    [
+      "Docker"
+    ]
+  ],
+  [
+    "No Java experience required. Python is essential.",
+    [
+      "Python"
+    ],
+    [
+      "Java"
+    ]
+  ],
+  [
+    "Maitrise de PowerBI ; français souhaité",
+    [
+      "Power BI",
+      "français"
+    ],
+    []
+  ],
+  [
+    "K8s et Python sont indispensables",
+    [
+      "Kubernetes",
+      "Python"
+    ],
+    []
+  ],
+  [
+    "Go to the shop and react to clients",
+    [],
+    []
+  ],
+  [
+    "Reporting sous Tableau et Excel.",
+    [
+      "Tableau",
+      "Excel"
+    ],
+    []
+  ],
+  [
+    "R&D et tableau de bord",
+    [],
+    []
+  ],
+  [
+    "English optional. French mandatory.",
+    [
+      "anglais",
+      "français"
+    ],
+    []
+  ],
+  [
+    "Docker n'est pas obligatoire, SQL exigé.",
+    [
+      "SQL"
+    ],
+    [
+      "Docker"
+    ]
+  ]
+]

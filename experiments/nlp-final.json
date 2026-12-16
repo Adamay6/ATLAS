@@ -1,0 +1,235 @@
+{
+  "v1": {
+    "n": 30,
+    "tp": 42,
+    "fp": 22,
+    "fn": 11,
+    "precision": 0.65625,
+    "recall": 0.7924528301886793,
+    "f1": 0.717948717948718,
+    "exact": 6,
+    "neg": 13,
+    "excluded": 0,
+    "ambiguous": 17,
+    "clean": 4,
+    "ms": 24.471900000000005,
+    "errors": [
+      {
+        "i": 0,
+        "wrong": [
+          "C",
+          "Tableau"
+        ],
+        "missing": []
+      },
+      {
+        "i": 1,
+        "wrong": [
+          "Kubernetes"
+        ],
+        "missing": []
+      },
+      {
+        "i": 2,
+        "wrong": [
+          "C"
+        ],
+        "missing": []
+      },
+      {
+        "i": 3,
+        "wrong": [
+          "R"
+        ],
+        "missing": []
+      },
+      {
+        "i": 4,
+        "wrong": [
+          "Docker",
+          "AWS"
+        ],
+        "missing": []
+      },
+      {
+        "i": 5,
+        "wrong": [],
+        "missing": [
+          "Kubernetes"
+        ]
+      },
+      {
+        "i": 6,
+        "wrong": [
+          "Tableau"
+        ],
+        "missing": []
+      },
+      {
+        "i": 7,
+        "wrong": [
+          "permis B"
+        ],
+        "missing": [
+          "travail en équipe",
+          "autonomie"
+        ]
+      },
+      {
+        "i": 10,
+        "wrong": [
+          "Excel",
+          "Go"
+        ],
+        "missing": []
+      },
+      {
+        "i": 11,
+        "wrong": [
+          "Java"
+        ],
+        "missing": []
+      },
+      {
+        "i": 12,
+        "wrong": [],
+        "missing": [
+          "Go"
+        ]
+      },
+      {
+        "i": 13,
+        "wrong": [
+          "Tableau",
+          "anglais"
+        ],
+        "missing": []
+      },
+      {
+        "i": 14,
+        "wrong": [
+          "TensorFlow"
+        ],
+        "missing": []
+      },
+      {
+        "i": 17,
+        "wrong": [],
+        "missing": [
+          "NLP"
+        ]
+      },
+      {
+        "i": 18,
+        "wrong": [
+          "Git"
+        ],
+        "missing": []
+      },
+      {
+        "i": 19,
+        "wrong": [
+          "React"
+        ],
+        "missing": []
+      },
+      {
+        "i": 20,
+        "wrong": [],
+        "missing": [
+          "AWS"
+        ]
+      },
+      {
+        "i": 21,
+        "wrong": [
+          "Python"
+        ],
+        "missing": []
+      },
+      {
+        "i": 22,
+        "wrong": [
+          "Docker"
+        ],
+        "missing": []
+      },
+      {
+        "i": 24,
+        "wrong": [],
+        "missing": [
+          "autonomie",
+          "rigueur"
+        ]
+      },
+      {
+        "i": 25,
+        "wrong": [],
+        "missing": [
+          "travail en équipe",
+          "rigueur",
+          "GCP"
+        ]
+      },
+      {
+        "i": 26,
+        "wrong": [
+          "Tableau"
+        ],
+        "missing": []
+      },
+      {
+        "i": 27,
+        "wrong": [
+          "NLP"
+        ],
+        "missing": []
+      },
+      {
+        "i": 29,
+        "wrong": [
+          "C++"
+        ],
+        "missing": []
+      }
+    ]
+  },
+  "v2": {
+    "n": 30,
+    "tp": 52,
+    "fp": 2,
+    "fn": 1,
+    "precision": 0.9629629629629629,
+    "recall": 0.9811320754716981,
+    "f1": 0.9719626168224299,
+    "exact": 27,
+    "neg": 13,
+    "excluded": 12,
+    "ambiguous": 17,
+    "clean": 16,
+    "ms": 16.902500000000003,
+    "errors": [
+      {
+        "i": 17,
+        "wrong": [],
+        "missing": [
+          "NLP"
+        ]
+      },
+      {
+        "i": 19,
+        "wrong": [
+          "React"
+        ],
+        "missing": []
+      },
+      {
+        "i": 22,
+        "wrong": [
+          "Docker"
+        ],
+        "missing": []
+      }
+    ]
+  }
+}
