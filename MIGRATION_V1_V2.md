@@ -1,0 +1,13 @@
+# Passer d’ATLAS V1 à V2
+
+1. **Avant de changer de version**, ouvrir la V1 dans le profil habituel. Dans Réglages, télécharger une sauvegarde JSON de l’espace personnel. Faire la même chose pour la démo si elle a été personnalisée. Fermer les anciennes fenêtres. Si le serveur V1 a été démarré par la commande Windows, l’arrêter avec Ctrl+C dans sa fenêtre.
+2. **Conserver l’origine.** La version privée conserve 127.0.0.1 sur le port 4178. La version neutre de GitHub utilise 4179. Les stockages diffèrent aussi entre profils Chrome, Edge et fichier ouvert par double-clic. La version GitHub démarre sans profil privé.
+3. **Lancer la V2** avec son raccourci Windows ou Lancer ATLAS.vbs. L’onglet ML Lab identifie la V2. Si une ancienne fenêtre affiche encore la V1, la fermer puis rouvrir le lanceur. Ne pas effacer les données du site. La V2 reconnaît les fiches V1 déjà présentes dans le même espace. Elle ne s’entraîne pas au démarrage.
+4. **Si l’origine ou le navigateur change**, passer dans l’espace de destination correspondant puis ouvrir Réglages → Restaurer une sauvegarde JSON. Contrôler le nombre de fiches. La confirmation remplace cet espace entier. L’import échoue si le mode ne correspond pas. Les modèles ML ne sont pas repris d’un export. Entraîner à nouveau après vérification des données.
+5. **Vérifier** comptes, soldes, agenda et pièces jointes. Exporter une seconde copie avec un nom différent. Les sauvegardes sont en clair. Les conserver dans un emplacement protégé hors du dépôt.
+6. **Pour explorer l’exemple de 18 mois**, utiliser uniquement l’espace démo. Si une ancienne démo est déjà enregistrée, l’exporter puis choisir Réglages → Réinitialiser la démo. Confirmer seulement si son remplacement est souhaité. Ensuite, ML Lab → Entraîner et comparer → Mode expert.
+7. **Moteur facultatif.** La copie installée peut déjà contenir son environnement et MiniLM. L’archive source exige Python 3.12 x64 et une installation explicite avec Installer intelligence.cmd. Contrôler l’indicateur Intelligence locale. L’application continue à fonctionner en Standard en cas de panne ou de modèle manquant.
+
+## Retour à une version antérieure
+
+Pour une version de modèle, utiliser Reprendre dans le registre financier ou Réutiliser dans les habitudes. Le modèle financier attend une période compatible avec l’historique actuel. Pour revenir au logiciel V1, exporter d’abord la V2, fermer son serveur puis utiliser les sources V1 et la sauvegarde V1 de départ. Le serveur silencieux cesse après environ 30 minutes sans requête. Éviter les écritures concurrentes. Le retour des extensions V2 vers la V1 n’est pas garanti. Les données enregistrées exclusivement en V2 restent dans l’export V2.

@@ -1,4 +1,6 @@
-# Calculs et limites
+# Calculs Standard et extensions V2
+
+Les calculs historiques restent accessibles en mode Standard. Les règles d’extraction isolent désormais les négations et les ambiguïtés reconnues et gardent les citations. Les modèles directs, l’analyse multidimensionnelle, le solveur CP-SAT, les hypothèses de simulation et le front de Pareto sont détaillés dans [MODEL_CARDS.md](../MODEL_CARDS.md).
 
 ## Soldes et projections
 

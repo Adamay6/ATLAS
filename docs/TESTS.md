@@ -1,6 +1,15 @@
 # Rapport d’essais · 16 décembre 2026
 
-## Environnement et résultat
+## V2 · vérifications locales
+
+- 29 tests Node réussis, dont les 23 tests historiques. TypeScript strict et compilation réussis. Les sauvegardes V1 et les espaces y sont contrôlés.
+- 12 tests Python réussis avec MiniLM activé, dont mutation des données futures, invariance du choix sur le test, parité avec la projection V1, sérialisation des paramètres, dépendances et impossibilité, répétabilité des simulations et dominance.
+- Chrome sur profil temporaire. En mode Standard, 28 vues historiques sur deux largeurs, import, restauration et rechargement hors réseau. En mode Intelligence, huit écrans à 1 440 et 390 px, lecture d’un PDF synthétique, calcul ONNX, réentraînement et reprise après rechargement, export, durée, acceptation du planning, comparaison Monte-Carlo et sélection de points sur le front. Les requêtes d’origine erronée sont refusées et aucun appel de page à une origine distante n’a été observé.
+- Le serveur du dossier privé a répondu sur 4178 avec MiniLM. Le test de redémarrage de Chrome a retrouvé son objectif dans un profil temporaire.
+- Les instructions de reproduction figurent dans [ML_ARCHITECTURE](../ML_ARCHITECTURE.md). La CI utilise des données fictives et saute le test d’inférence ONNX si les poids sont absents. Elle ne contient pas les parcours interactifs complets.
+- Les tests ne valident pas toutes les configurations de Windows ni les performances de modèles personnels. L’installation initiale de Python et le téléchargement dépendent des outils disponibles.
+
+## V1 · environnement et résultat avant migration
 
 - Windows, Node.js 24.12.0, npm 11.6.2, Chrome 158.0.8127.109, Playwright Core.
 - Compilation esbuild réussie pour l’édition privée et pour l’édition GitHub. Vérification TypeScript stricte réussie, avec contrôle des déclarations et paramètres inutilisés.

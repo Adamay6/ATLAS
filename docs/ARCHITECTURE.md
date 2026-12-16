@@ -4,7 +4,7 @@
 
 ATLAS est une application monopage React et TypeScript. Le compilateur esbuild assemble les modules, les deux polices variables, les feuilles de style et le code applicatif dans un fichier HTML. La bibliothèque D3 Shape calcule les courbes SVG. Lucide fournit les icônes. Le paysage du tableau de bord est dessiné localement sur un canevas avec une graine déterministe.
 
-La couche métier s’exécute dans le navigateur. Le programme Node.js sert uniquement cinq routes statiques sur 127.0.0.1. Il refuse les méthodes autres que GET et HEAD, les hôtes inattendus et les chemins non prévus. Aucun point d’entrée ne reçoit les transactions ou les pièces jointes. La page utilise une politique de sécurité limitée à ses ressources embarquées et à sa propre origine. Les données saisies sont rendues par React. Les liens de fiches acceptent HTTP et HTTPS et s’ouvrent sans référent.
+La couche métier Standard s’exécute dans le navigateur. Node.js sert cinq ressources sur 127.0.0.1 et relaie des requêtes POST fermées sous /ml/ aux processus Python optionnels. Les origines et méthodes inattendues sont refusées. La page n’autorise que les connexions vers sa propre origine. Les données saisies sont rendues par React. Les liens HTTP et HTTPS s’ouvrent sans référent.
 
 Le service worker conserve le document racine, le manifeste et les icônes dans un cache dont la version dérive du HTML. Le réseau local est essayé avant le cache. Un déploiement sur un nouvel hôte ou port crée un stockage distinct. Le mode fichier ne repose pas sur le service worker.
 
@@ -48,4 +48,4 @@ Sélectionner un compte et associer les colonnes. Pour des colonnes débit et cr
 
 Pour ajouter une entité, définir ses champs, ses références, ses validations et son affichage. Compléter les tests et introduire une migration explicite en cas de changement du format de sauvegarde. Les instantanés sont réécrits en entier. Une volumétrie élevée de pièces jointes justifierait de séparer les fichiers binaires et d’indexer les opérations par compte et date.
 
-Aucun modèle externe n’est nécessaire. La recherche d’offre, les recommandations et les brouillons sont déterministes. Une extension facultative par API devrait isoler les appels dans un adaptateur local, conserver les clés hors du navigateur, demander un accord distinct pour chaque envoi et présenter le texte exact à transmettre. Cette édition ne contient aucun connecteur de ce type.
+Les modules facultatifs, leurs limites et les commandes de reproduction sont détaillés dans [ML_ARCHITECTURE.md](../ML_ARCHITECTURE.md). L’extension lab de schéma 2 reste facultative dans l’enveloppe V1. La restauration écarte les versions de modèles pour les réentraîner. Les rubriques du CV et les observations validées restent accessibles dans leur espace.
