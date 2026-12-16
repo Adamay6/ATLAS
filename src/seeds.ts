@@ -1,4 +1,4 @@
-import {synthetic} from "./ml/synthetic.ts"
+import { synthetic } from "./ml/synthetic.ts"
 import type { Data } from "./core.ts"
 import { add, first, groups, make, month, series, spaces, states, today } from "./core.ts"
 export const simDefaults = {
@@ -284,5 +284,5 @@ export function seed(mode: Data["mode"], info: any = null, t = today()): Data {
     alerts: ["90", "60", "30", "15", "7"],
     todo: "[x] Demander le devis\nArchiver l’attestation",
   })
-  return synthetic({version:1,mode,rows,stamp:0},t)
+  return synthetic({ version: 1, mode, rows, stamp: 0 }, t)
 }

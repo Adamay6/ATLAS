@@ -32,7 +32,10 @@ import {
 } from "./core"
 import { names } from "./schema"
 export type Node = React.ReactNode
+import type { Lab, Engine } from "./ml/data"
 export type Actions = {
+  engine: Engine
+  patchLab: (delta: Partial<Lab>, person?: Row) => void
   d: Data
   go: (page: string, tab?: string) => void
   page: string

@@ -203,7 +203,7 @@ def forecast(model,data,a,features):
     cash=data.cash+future[-1]-central
     radius=model["radius"]
     resid=[p["actual"]-p["estimate"] for p in model["scores"][model["best"]]["points"]]
-    return dict(**model,amount=central,balance=cash,foodOver=float(unknown[0]+future[0]-data.food*h),
+    return model | dict(amount=central,balance=cash,foodOver=float(unknown[0]+future[0]-data.food*h),
                 saving=float(future[-1]-central),certain=float(future[:-1].sum()),income=float(future[-1]),
                 categories=(unknown+future[:-1]).tolist(),
                 low=cash-radius if radius is not None else None,high=cash+radius if radius is not None else None,

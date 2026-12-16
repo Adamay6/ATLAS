@@ -1,3 +1,4 @@
+import { Simulations } from "./ml/Sim"
 import { Plus, Save, SlidersHorizontal, Sparkles } from "lucide-react"
 import { useState } from "react"
 import type { Row } from "./core"
@@ -273,8 +274,10 @@ export function Intelligence() {
           </Btn>
         )}
       </Title>
-      <Tabs items={["Recommandations", "Et si…"]} />
-      {tab === "Et si…" ? (
+      <Tabs items={["Recommandations", "Et si…", "Monte-Carlo", "Explorer mes compromis"]} />
+      {tab === "Monte-Carlo" || tab === "Explorer mes compromis" ? (
+        <Simulations key={tab} pareto={tab !== "Monte-Carlo"} />
+      ) : tab === "Et si…" ? (
         <Simulator />
       ) : (
         <div className="grid2">

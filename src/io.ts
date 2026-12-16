@@ -1,6 +1,7 @@
 import Papa from "papaparse"
 import type { Data, Row } from "./core.ts"
 import { all, amount, date, iso } from "./core.ts"
+import { weights } from "./ml/language.ts"
 import { categories, flows } from "./money.ts"
 import { fields, fresh, prepare, validate } from "./schema.ts"
 export function restore(raw: string, mode: Data["mode"]): Data {
@@ -31,13 +32,58 @@ export function restore(raw: string, mode: Data["mode"]): Data {
     const error = validate(d, r)
     if (error) throw Error(error + " · " + r.title)
   }
-  if(d.lab){
- const a=d.lab
- if(a.schema!==2||a.mode!==mode||mode==="perso"&&a.annotations||a.obs&&(!Array.isArray(a.obs)||a.obs.some((r:Record<string,unknown>)=>typeof r.date!=="string"||typeof r.group!=="string"||!["hour","actual","estimate","postponed","interruptions"].every(k=>Number.isFinite(r[k]))))||a.cv&&["text","projects","available","contract","location"].some(k=>typeof a.cv[k]!=="string"))throw Error("Extension ML invalide ou incompatible avec cet espace.")
- // Un import conserve les observations. Les paramètres ajustés sont recalculés sur place.
- delete a.runs
- }
- return d
+  if (d.lab) {
+    const a = d.lab
+    if (
+      a.schema !== 2 ||
+      a.mode !== mode ||
+      (mode === "perso" && a.annotations) ||
+      (a.consent !== undefined && typeof a.consent !== "boolean") ||
+      (a.expert !== undefined && typeof a.expert !== "boolean") ||
+      (a.normal !== undefined &&
+        (!Array.isArray(a.normal) || a.normal.some((x: unknown) => typeof x !== "string"))) ||
+      (a.annotations !== undefined &&
+        (!Array.isArray(a.annotations) ||
+          a.annotations.some(
+            (x: { date: string; reason: string }) =>
+              !x || typeof x.date !== "string" || typeof x.reason !== "string",
+          ))) ||
+      (a.weights !== undefined &&
+        (!a.weights ||
+          Object.keys(weights).some(
+            (k) => !Number.isFinite(a.weights[k]) || a.weights[k] < 0 || a.weights[k] > 100,
+          ))) ||
+      (a.cv &&
+        a.cv.years !== null &&
+        (!Number.isFinite(a.cv.years) || a.cv.years < 0 || a.cv.years > 90)) ||
+      (a.obs && a.obs.length > 10000) ||
+      (a.obs &&
+        (!Array.isArray(a.obs) ||
+          a.obs.some(
+            (r: Record<string, unknown>) =>
+              !r ||
+              typeof r.date !== "string" ||
+              iso(date(r.date)) !== r.date ||
+              typeof r.finished !== "boolean" ||
+              typeof r.group !== "string" ||
+              !["hour", "actual", "estimate", "postponed", "interruptions"].every(
+                (k) =>
+                  Number.isInteger(r[k]) &&
+                  Number(r[k]) >= (["actual", "estimate"].includes(k) ? 1 : 0) &&
+                  Number(r[k]) <= (k === "hour" ? 23 : ["actual", "estimate"].includes(k) ? 1440 : 100),
+              ),
+          ))) ||
+      (a.cv &&
+        ["text", "projects", "available", "contract", "location"].some(
+          (k) => typeof a.cv[k] !== "string",
+        ))
+    )
+      throw Error("Extension ML invalide ou incompatible avec cet espace.")
+    // Un import conserve les observations. Les paramètres ajustés sont recalculés sur place.
+    delete a.runs
+    delete a.behaviors
+  }
+  return d
 }
 export function csv(rows: Row[]) {
   const clean = rows.map(({ doc, ...r }) =>

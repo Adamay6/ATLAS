@@ -1,3 +1,4 @@
+import { Matcher, ProfileCV, SkillGap } from "./ml/Matching"
 import { Clipboard, Plus } from "lucide-react"
 import { useState } from "react"
 import type { Row } from "./core"
@@ -104,7 +105,7 @@ function Analyzer() {
         >
           <p>
             {m.have.length} correspondances sur {m.found.length} compétences reconnues dans le texte. Les
-            synonymes connus sont regroupés. Les exigences implicites et le niveau ne sont pas évalués.
+            synonymes sont regroupés. Les négations et les exigences incertaines détectées sont exclues.
           </p>
           <div className="row wrap">
             {m.have.map((x) => (
@@ -127,6 +128,7 @@ function Analyzer() {
             </>
           )}
         </Card>
+        {text && <Matcher text={text} />}
         {text && (
           <Card
             title="Message à relire"
@@ -238,8 +240,21 @@ export function Career() {
       <Title text="Carrière" hint="De la première piste à la réponse finale.">
         <Add k="job" p={{ space }} />
       </Title>
-      <Tabs items={["Candidatures", "Analyser une offre", "Formations 2027", "Statistiques"]} />
-      {tab === "Analyser une offre" ? (
+      <Tabs
+        items={[
+          "Candidatures",
+          "Analyser une offre",
+          "CV et preuves",
+          "Compétences",
+          "Formations 2027",
+          "Statistiques",
+        ]}
+      />
+      {tab === "CV et preuves" ? (
+        <ProfileCV />
+      ) : tab === "Compétences" ? (
+        <SkillGap />
+      ) : tab === "Analyser une offre" ? (
         <Analyzer />
       ) : tab === "Formations 2027" ? (
         <Schools />

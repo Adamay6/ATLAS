@@ -24,12 +24,13 @@ class Record(Planned):
 
 class Dataset(BaseModel):
     obs:list[Record]=Field(max_length=10000)
+    asof:date=Field(default_factory=date.today)
     task:Planned
 
 
 def fit(payload):
     data=Dataset.model_validate(payload)
-    rows=sorted([r for r in data.obs if r.date<=date.today()],key=lambda r:r.date)
+    rows=sorted([r for r in data.obs if r.date<=data.asof],key=lambda r:r.date)
     group=[r for r in rows if r.group==data.task.group and r.finished]
     days={}
     windows=[]
@@ -96,6 +97,8 @@ def fit(payload):
             start=perf_counter()
             prediction=float(predict(production,[data.task])[0])
             result["inferMs"]=(perf_counter()-start)*1000
+            result["state"]=dict(coef=production.coef_.ravel().tolist(),
+                                  intercept=float(np.asarray(production.intercept_).ravel()[0]))
             out["level"]=3
         out[key]=dict(**result,active=active,value=prediction,trainMs=train_ms,train=len(sets[0]),n=len(usable))
     return out

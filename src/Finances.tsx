@@ -1,3 +1,4 @@
+import { Forecasts } from "./ml/Lab"
 import { AlertTriangle, ArrowLeftRight, FileDown, Upload, Wallet } from "lucide-react"
 import { useState } from "react"
 import type { Row } from "./core"
@@ -381,6 +382,7 @@ export function Finance() {
           )}
           {view === "Prévisions" && (
             <>
+              <Forecasts />
               <Card title="Solde estimé">
                 <Stats items={[7, 30, 90].map((i) => ["Dans " + i + " jours", eur(f.predict(i))])} />
                 <Chart
@@ -402,7 +404,9 @@ export function Finance() {
               </Card>
               <Card title="Montants inhabituels">
                 <List
-                  rows={f.tx.filter((r) => anomaly(r, f.tx)).sort(desc)}
+                  rows={f.tx
+                    .filter((r) => !d.lab?.normal?.includes(r.id) && anomaly(r, f.tx))
+                    .sort(desc)}
                   render={(r) => (
                     <Item
                       r={r}

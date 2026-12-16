@@ -1,4 +1,4 @@
-const cacheName = "atlas-71b81730a3dd"
+const cacheName = "atlas-9f862555dc8a"
 const paths = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"]
 self.addEventListener("install", (e) =>
   e.waitUntil(
@@ -22,6 +22,13 @@ self.addEventListener("activate", (e) =>
 )
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url)
-  if (u.origin !== self.location.origin || !paths.includes(u.pathname)) return
+  if (u.origin !== self.location.origin) return
+  if (u.pathname === "/ml/status" && e.request.method === "POST") {
+    e.respondWith(
+      fetch(e.request).catch(() => Response.json({ online: false, encoders: [], schema: 2 })),
+    )
+    return
+  }
+  if (!paths.includes(u.pathname)) return
   e.respondWith(fetch(e.request).catch(() => caches.match(u.pathname)))
 })

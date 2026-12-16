@@ -1,3 +1,4 @@
+import { Solver, Habits } from "./ml/Planner"
 import { CalendarRange, Check, Pause, Play, Plus, RotateCcw, Timer as Watch } from "lucide-react"
 import { useEffect, useState } from "react"
 import {
@@ -225,8 +226,14 @@ export function Productivity() {
         <Add k="event" kind="" />
         <Add k="task" p={{ project: filter }} />
       </Title>
-      <Tabs items={["Tâches", "Planning", "Concentration", "Habitudes"]} />
-      {tab === "Planning" ? (
+      <Tabs
+        items={["Tâches", "Planning", "Optimisation", "Concentration", "Habitudes", "Durées réelles"]}
+      />
+      {tab === "Optimisation" ? (
+        <Solver />
+      ) : tab === "Durées réelles" ? (
+        <Habits />
+      ) : tab === "Planning" ? (
         <>
           <Card
             title="Les sept prochains jours"

@@ -1,0 +1,239 @@
+.lab-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: 0;
+  font: 600 11px var(--body);
+  color: var(--dim);
+  padding: 6px 9px;
+  border-radius: 20px;
+  background: var(--inset);
+}
+.lab-status:before {
+  content: "";
+  height: 7px;
+  width: 7px;
+  background: var(--amber);
+  border-radius: 50%;
+}
+.lab-status[data-on="true"]:before {
+  background: var(--mint);
+}
+.lab-plot {
+  margin: 16px 0 4px;
+  min-width: 0;
+}
+.lab-plot svg,
+.lab-front {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.lab-plot text,
+.lab-front text {
+  font: 13px var(--body);
+  fill: var(--dim);
+}
+.lab-tooltip {
+  padding: 9px 13px;
+  background: var(--inset);
+  color: var(--dim);
+  border-radius: 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.lab-tooltip b {
+  color: var(--txt);
+}
+.lab-bars {
+  height: 142px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.lab-bars button {
+  flex: 1;
+  background: var(--iris);
+  opacity: 0.7;
+  border-radius: 4px 4px 0 0;
+  transition: height 0.25s;
+}
+.lab-bars .picked {
+  opacity: 1;
+  background: var(--lime);
+}
+.lab-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(158px, 100%), 1fr));
+  gap: 13px;
+  margin: 12px 0;
+}
+.lab-form label,
+.lab-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  gap: 5px;
+  font: 500 12px/1.5 var(--body);
+  color: var(--dim);
+}
+.lab-form input,
+.lab-form select,
+.lab-label textarea,
+.lab-label input {
+  color: var(--txt);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.lab-label textarea {
+  min-height: 110px;
+}
+.lab-scroll {
+  max-width: 100%;
+  overflow: auto;
+  margin: 12px 0;
+}
+.lab-scroll table {
+  border-collapse: collapse;
+  min-width: 100%;
+  white-space: nowrap;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.lab-scroll td,
+.lab-scroll th {
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 10px;
+}
+.lab-scroll th {
+  color: var(--dim);
+  font-size: 11px;
+  font-weight: 600;
+}
+.lab-scroll td:first-child,
+.lab-scroll th:first-child {
+  text-align: left;
+}
+.lab-scroll tr[data-primary="true"] {
+  color: var(--lime);
+  background: color-mix(in srgb, var(--lime) 5%, transparent);
+}
+.lab-scroll tbody tr:hover {
+  background: var(--hover);
+}
+.lab-scale > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.lab-scale span {
+  overflow-wrap: anywhere;
+}
+.lab-scale > div > div {
+  background: var(--inset);
+  border-radius: 8px;
+  height: 7px;
+}
+.lab-scale i {
+  display: block;
+  background: var(--mint);
+  border-radius: 8px;
+  height: 100%;
+  transition: width 0.25s;
+}
+.lab-scale b {
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+}
+.lab-front circle {
+  cursor: pointer;
+  transition: fill 0.16s;
+}
+.lab-front circle:hover,
+.lab-front circle:focus {
+  fill: var(--lime);
+}
+.lab-run {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.lab-hero {
+  background: linear-gradient(110deg, color-mix(in srgb, var(--iris) 8%, var(--card)), var(--card) 65%);
+}
+.lab-score {
+  font: 700 clamp(28px, 3vw, 42px)/1.2 var(--display);
+  letter-spacing: -0.05em;
+  color: var(--lime);
+  margin: 10px 0;
+}
+.lab-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  margin: 9px 0;
+}
+.lab-check input {
+  width: 16px;
+  flex-shrink: 0;
+  accent-color: var(--lime);
+}
+.lab-running {
+  color: var(--mint) !important;
+  animation: breathe 1s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.55;
+  }
+}
+.lab-info {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 9px;
+}
+.lab-info summary {
+  cursor: pointer;
+  color: var(--txt);
+  font-weight: 600;
+  padding: 7px 0;
+}
+@media (max-width: 1100px) {
+  .lab-status {
+    font-size: 0;
+    gap: 0;
+    padding: 4px;
+    background: none;
+  }
+}
+@media (max-width: 650px) {
+  .lab-plot text,
+  .lab-front text {
+    font-size: 18px;
+  }
+  .lab-plot text:nth-child(even) {
+    font-size: 16px;
+  }
+  .lab-form {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lab-scroll td,
+  .lab-scroll th {
+    padding: 10px 8px;
+  }
+  .lab-scale > div {
+    font-size: 12px;
+  }
+}

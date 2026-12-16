@@ -107,6 +107,7 @@ def pareto(payload):
         cells.extend(range(a,b-59,60+d.week.pause))
     s=d.scenarios[0]
     points=[]
+    alternatives=0
     for work in range(0,min(24,len(cells))+1,2):
         cash,_,_=paths(d,draw,s.model_copy(update={"hours":work,"travel":0,"lost":0,"exam":0}))
         risk=float(np.mean(cash.min(1)<0))
@@ -120,6 +121,16 @@ def pareto(payload):
             if any(sum(u.duration for u in d.week.tasks if u.hard and u.due<=t.due)>
                    sum(z+60<=t.due for z in sessions)*60 for t in d.week.tasks if t.hard):
                 continue
+            # Comparer aussi l'ordre travail puis étude. Même revenu et même risque,
+            # dates d'étude plus tardives. Éliminer les doublons d'objectifs.
+            later=cells[work:work+study]
+            if work and study:
+                alternatives+=1
+                wait=max([0]+[sum(t.duration for t in d.week.tasks if t.due<=day)-
+                             sum(z+60<=day for z in later)*60 for day in due])
+                if wait>deficit:
+                    points.append(dict(work=work,study=study,free=len(cells)-work-study,revenue=round(work*s.rate,2),
+                                  risk=risk,delay=wait,budget=round(budget,2)))
             points.append(dict(work=work,study=study,free=len(cells)-work-study,revenue=round(work*s.rate,2),
                                risk=risk,delay=deficit,budget=round(budget,2)))
     def score(p):
@@ -128,4 +139,4 @@ def pareto(payload):
         return {"error":"Aucune allocation compatible avec les créneaux réservés."}
     values=np.asarray(list(map(score,points)))
     front=[p for p,v in zip(points,values) if not np.any(np.all(values>=v,1)&np.any(values>v,1))]
-    return dict(front=front,cells=cells,n=len(points),ms=(perf_counter()-start)*1000)
+    return dict(front=front,cells=cells,n=len(points),orders=alternatives,ms=(perf_counter()-start)*1000)

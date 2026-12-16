@@ -27,6 +27,9 @@ import {
 } from "lucide-react"
 import React, { useEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
+import { LabPage } from "./ml/Lab"
+import { request } from "./ml/data"
+import type { Engine } from "./ml/data"
 import { Career } from "./Career"
 import { Editor } from "./Editor"
 import { Finance } from "./Finances"
@@ -46,6 +49,7 @@ declare const PERSONAL: any
 const pages = [
   ["Tableau de bord", LayoutDashboard, Home],
   ["Intelligence", Sparkles, Intelligence],
+  ["ML Lab", FlaskConical, LabPage],
   ["Calendrier", CalendarDays, Agenda],
   ["Objectifs", Target, Goals],
   ["Finances", Wallet, Finance],
@@ -100,6 +104,33 @@ function App({ data }: { data: Data }) {
     p = profile(d),
     demo = d.mode === "demo",
     t = today()
+  const [engine, status] = useState<Engine>({ online: false, encoders: [] })
+  useEffect(() => {
+    let active = true
+    const check = async () => {
+      try {
+        const value = await request<Engine>(data.mode, "status", {})
+        if (active) status(value)
+      } catch {
+        if (active) status({ online: false, encoders: [] })
+      }
+    }
+    const focus = () => {
+      if (!document.hidden) void check()
+    }
+    void check()
+    const timer = setInterval(focus, 90000)
+    document.addEventListener("visibilitychange", focus)
+    window.addEventListener("online", check)
+    window.addEventListener("offline", check)
+    return () => {
+      active = false
+      clearInterval(timer)
+      document.removeEventListener("visibilitychange", focus)
+      window.removeEventListener("online", check)
+      window.removeEventListener("offline", check)
+    }
+  }, [data.mode])
   const Page = pages.find((v) => v[0] === page)![2]
   const warnings = d.rows.filter(
     (r) => r.kind === "paper" && !r.done && (reminders(r).length || (!r.date && r.expiry)),
@@ -274,6 +305,29 @@ function App({ data }: { data: Data }) {
         save,
         show,
         swap,
+        engine,
+        patchLab: (delta, person) => {
+          const prev = current.current
+          if (prev !== d) {
+            toast("Les données ont changé. Relance le calcul.")
+            return
+          }
+          if (person) {
+            const error = validate(prev, person)
+            if (error) {
+              toast(error)
+              return
+            }
+          }
+          commit(
+            {
+              ...prev,
+              rows: person ? prev.rows.map((r) => (r.id === person.id ? person : r)) : prev.rows,
+              lab: { ...prev.lab, ...delta, mode: prev.mode, schema: 2 },
+            },
+            "",
+          )
+        },
         reset: (x) => commit(x, "Espace restauré"),
       }}
     >
@@ -290,10 +344,10 @@ function App({ data }: { data: Data }) {
             </button>
           </div>
           <nav>
-            <div className="navgroup">{nav(0, 4)}</div>
+            <div className="navgroup">{nav(0, 5)}</div>
             <div className="navgroup">
               <small>Espaces</small>
-              {nav(4, 10)}
+              {nav(5, 11)}
             </div>
           </nav>
           <div className="bottom">
@@ -304,7 +358,7 @@ function App({ data }: { data: Data }) {
               <span>{demo ? "Mode démo" : "Mode personnel"}</span>
               <ArrowLeftRight />
             </button>
-            {nav(10, 11)}
+            {nav(11, 12)}
             <button className="identity" title="Profil" onClick={() => go("Réglages")}>
               <div className="avatar">
                 {p.title
@@ -338,6 +392,14 @@ function App({ data }: { data: Data }) {
               </button>
               <i className="divide" />
               <b>{page}</b>
+              <button
+                className="lab-status"
+                data-on={engine.online}
+                title="État du moteur local"
+                onClick={() => go("ML Lab")}
+              >
+                {engine.online ? "Intelligence locale" : "Standard"}
+              </button>
             </div>
             <div className="row tools">
               <button

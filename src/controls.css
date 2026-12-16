@@ -549,6 +549,8 @@ details p {
   padding-bottom: 14px;
 }
 .lane {
+  max-height: max(360px, 60vh);
+  overflow: auto;
   background: color-mix(in srgb, var(--card) 55%, var(--bg));
   border-radius: 14px;
   padding: 13px 10px;

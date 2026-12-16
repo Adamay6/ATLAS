@@ -28,7 +28,11 @@ const font = (name) =>
   ).toString("base64") +
   ') format("woff2")}'
 const css =
-  font("manrope") + font("inter") + read("src/style.css", "utf8") + read("src/controls.css", "utf8")
+  font("manrope") +
+  font("inter") +
+  read("src/style.css", "utf8") +
+  read("src/controls.css", "utf8") +
+  read("src/ml/lab.css", "utf8")
 function icon(size) {
   const img = new PNG({ width: size, height: size })
   for (let i = 0; i < size * size; i++) {

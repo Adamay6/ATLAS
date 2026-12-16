@@ -178,7 +178,7 @@ export function Settings() {
           </Card>
           <Card title="Confidentialité" icon={<ShieldCheck />}>
             <p>
-              Les données restent dans ce navigateur pour cette adresse. Le stockage IndexedDB et les
+              Les données sont enregistrées dans ce navigateur pour cette adresse. Le moteur facultatif calcule sur ce PC. Les sauvegardes peuvent inclure le texte du CV, les observations et les modèles. Les modèles financiers sont à recalculer après restauration. Le stockage IndexedDB et les
               exports ne sont pas chiffrés par ATLAS. Utilise un compte Windows privé et conserve une
               copie des sauvegardes dans un endroit sûr.
             </p>
@@ -187,7 +187,7 @@ export function Settings() {
               liens officiels s’ouvrent uniquement à ta demande. Aucun compte externe requis.
             </p>
           </Card>
-          <Card title="ATLAS · 1.0">
+          <Card title="ATLAS · 2.0">
             <p>
               {location.protocol === "file:"
                 ? "Version autonome. Garde ce fichier à la même adresse. Pour installer l’application, lance la version Windows locale."
