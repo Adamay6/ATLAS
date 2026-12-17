@@ -1,0 +1,215 @@
+{
+  "node": "v24.12.0",
+  "platform": "win32",
+  "arch": "x64",
+  "source": "synthetic",
+  "settings": {
+    "today": "2026-12-17",
+    "draws": 400,
+    "seed": 2741
+  },
+  "timings": [
+    {
+      "months": 1,
+      "n": 30,
+      "medianMs": 11.22,
+      "p95Ms": 21.1
+    },
+    {
+      "months": 3,
+      "n": 30,
+      "medianMs": 10.18,
+      "p95Ms": 12.84
+    },
+    {
+      "months": 6,
+      "n": 30,
+      "medianMs": 12.91,
+      "p95Ms": 15.52
+    },
+    {
+      "months": 12,
+      "n": 30,
+      "medianMs": 21.78,
+      "p95Ms": 31.92
+    }
+  ],
+  "recommendations": [
+    {
+      "priority": "balance",
+      "id": "part"
+    },
+    {
+      "priority": "money",
+      "id": "offer"
+    },
+    {
+      "priority": "time",
+      "id": "base"
+    }
+  ],
+  "cash": 2682.44,
+  "target": 3082.44,
+  "outcomes": [
+    {
+      "id": "base",
+      "balance": 2889.96,
+      "gain": 0,
+      "risk": 0,
+      "goalChance": 0.2475,
+      "free": 36.67,
+      "study": 12,
+      "feasible": true,
+      "pareto": true
+    },
+    {
+      "id": "offer",
+      "balance": 5515.96,
+      "gain": 2626,
+      "risk": 0,
+      "goalChance": 1,
+      "free": 13.67,
+      "study": 12,
+      "feasible": true,
+      "pareto": true
+    },
+    {
+      "id": "part",
+      "balance": 4449.96,
+      "gain": 1560,
+      "risk": 0,
+      "goalChance": 1,
+      "free": 22.5,
+      "study": 12,
+      "feasible": true,
+      "pareto": true
+    }
+  ],
+  "backtest": {
+    "n": 12,
+    "mae": 105.14,
+    "covered": 8,
+    "records": [
+      {
+        "start": "2025-12-17",
+        "end": "2026-01-17",
+        "p10": 1814.31,
+        "p50": 1974.13,
+        "p90": 2084.2,
+        "actual": 1953.81,
+        "error": 20.32,
+        "covered": true
+      },
+      {
+        "start": "2026-01-17",
+        "end": "2026-02-17",
+        "p10": 1983.43,
+        "p50": 2109.83,
+        "p90": 2202.34,
+        "actual": 2002.94,
+        "error": 106.89,
+        "covered": true
+      },
+      {
+        "start": "2026-02-17",
+        "end": "2026-03-17",
+        "p10": 2057.69,
+        "p50": 2198.01,
+        "p90": 2302.95,
+        "actual": 1942.82,
+        "error": 255.19,
+        "covered": false
+      },
+      {
+        "start": "2026-03-17",
+        "end": "2026-04-17",
+        "p10": 1899.67,
+        "p50": 2070.16,
+        "p90": 2188.63,
+        "actual": 2184.4,
+        "error": -114.24,
+        "covered": true
+      },
+      {
+        "start": "2026-04-17",
+        "end": "2026-05-17",
+        "p10": 2169.8,
+        "p50": 2319.74,
+        "p90": 2438.75,
+        "actual": 2251.84,
+        "error": 67.9,
+        "covered": true
+      },
+      {
+        "start": "2026-05-17",
+        "end": "2026-06-17",
+        "p10": 2190.78,
+        "p50": 2361.52,
+        "p90": 2449.95,
+        "actual": 2382.15,
+        "error": -20.63,
+        "covered": true
+      },
+      {
+        "start": "2026-06-17",
+        "end": "2026-07-17",
+        "p10": 2392.17,
+        "p50": 2524.88,
+        "p90": 2614.79,
+        "actual": 2342,
+        "error": 182.88,
+        "covered": false
+      },
+      {
+        "start": "2026-07-17",
+        "end": "2026-08-17",
+        "p10": 2227.09,
+        "p50": 2437.57,
+        "p90": 2555.61,
+        "actual": 2425.51,
+        "error": 12.06,
+        "covered": true
+      },
+      {
+        "start": "2026-08-17",
+        "end": "2026-09-17",
+        "p10": 2323.29,
+        "p50": 2526.46,
+        "p90": 2609.45,
+        "actual": 2658.59,
+        "error": -132.13,
+        "covered": false
+      },
+      {
+        "start": "2026-09-17",
+        "end": "2026-10-17",
+        "p10": 2676.9,
+        "p50": 2804.79,
+        "p90": 2906.38,
+        "actual": 2627.01,
+        "error": 177.78,
+        "covered": false
+      },
+      {
+        "start": "2026-10-17",
+        "end": "2026-11-17",
+        "p10": 2560.25,
+        "p50": 2738.57,
+        "p90": 2853,
+        "actual": 2731.37,
+        "error": 7.2,
+        "covered": true
+      },
+      {
+        "start": "2026-11-17",
+        "end": "2026-12-17",
+        "p10": 2654.55,
+        "p50": 2846.94,
+        "p90": 2954.32,
+        "actual": 2682.44,
+        "error": 164.5,
+        "covered": true
+      }
+    ]
+  }
+}

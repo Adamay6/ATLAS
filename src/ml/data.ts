@@ -30,7 +30,15 @@ export type Point = {
   low: number | null
   high: number | null
 }
+export type Segment = { n: number; mae: number; bias: number }
+export type Diagnostics = {
+  cutoff: number
+  n: number
+  curve: { origins: number; train: number; validation: number }[]
+  ablation: { name: string; mae: number; delta: number }[]
+}
 export type Score = {
+  segments?: { validation: Segment[]; test: Segment[] } | null
   validation: Metric | null
   test: Metric | null
   points: Point[]
@@ -38,6 +46,8 @@ export type Score = {
   inferMs: number
 }
 export type Model = {
+  diagnostics?: Diagnostics | null
+  stateBytes?: number
   h: number
   best: string
   scores: Record<string, Score>
@@ -60,6 +70,7 @@ export type Model = {
   inferMs: number
 }
 export type Report = {
+  matrixBytes?: number
   days: number
   start: string
   active: number

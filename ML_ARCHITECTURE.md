@@ -49,6 +49,17 @@ Pour une origine t, le vecteur de chaque catégorie est calculé avec les lignes
 
 Le premier test est fixé à N−h−3×min(h,14), où N est le nombre de jours. La dernière validation précède ce premier test d’au moins h jours. Le choix du modèle ne consulte jamais les quatre erreurs de test. L’enveloppe est recalibrée avec les seuls résultats déjà arrivés à échéance. Après évaluation, le modèle élu est réajusté sur les cibles désormais disponibles. Les versions antérieures permettent des contrôles prospectifs à l’échéance. Les mesures de test ne constituent pas une estimation permanente de l’erreur future.
 
+## Diagnostics interactifs dans la V3
+
+Le registre conserve les paramètres financiers de la famille 2.0. Les nouveaux rapports ajoutent des diagnostics facultatifs dans le même schéma. Les anciens rapports restent consultables et leurs paramètres sont réutilisables. Les diagnostics absents ne sont pas reconstruits avec des données plus récentes. Un réentraînement produit une nouvelle version.
+
+- Dans le ML Lab en mode expert, le jeu actuel est consultable en pages de quatorze jours, par catégorie. Dépenses variables, nombre d’achats, débits fixes et revenus proviennent des mêmes agrégats que le worker. Le profil de ce jeu décrit les fiches du jour, même lorsqu’une ancienne version est sélectionnée.
+- Les erreurs par catégorie viennent des mêmes prévisions hors échantillon que les métriques globales. MAE et biais signé restent séparés entre validation et test. Chaque modèle est consultable indépendamment de celui qui a été retenu. Les valeurs sous les graphiques sont disponibles dans des tableaux accessibles au clavier.
+- La courbe d’apprentissage de Ridge garde les mêmes dates de validation et place sa coupure d’entraînement à la première d’entre elles. Seules les origines dont la cible est arrivée à échéance sont disponibles. Chaque ajustement utilise une proportion différente des origines les plus récentes. Le jeu de test n’intervient ni dans la courbe ni dans les ablations.
+- `stateBytes` mesure la taille de l’état du modèle en JSON compact UTF-8. `matrixBytes` additionne les tailles des matrices NumPy du journal et des caractéristiques. Le [script de profilage](experiments/lab_profile.py) mesure à part le pic d’allocations tracées par Python. Ces trois mesures ont des périmètres différents.
+
+Le [Future Engine](FUTURE_ENGINE.md) et le [Decision Engine](DECISION_ENGINE.md) fonctionnent en TypeScript dans l’interface. Ils partagent les mêmes fiches avec le ML Lab, mais leurs simulations conditionnelles ne sont pas intégrées à la validation des prévisions financières. Les observations comportementales ne sont utilisées pour la charge horaire que lorsque le consentement est actif dans l’espace concerné.
+
 ## Reproduire sur Windows
 
 Environnement de référence Windows x64, Node 24, Python 3.12. Les versions des paquets npm sont verrouillées et les versions Python épinglées. Lancer les commandes à la racine de l’archive neutre, dans PowerShell. Les deux commandes de téléchargement sont les seules étapes ML nécessitant Internet. La commande des poids E5 est facultative hors comparaison.
@@ -68,6 +79,8 @@ node experiments/nlp.mjs
 node experiments/nlp.mjs test
 .\.venv\Scripts\python.exe ml\compare_encoders.py
 .\.venv\Scripts\python.exe experiments\compare.py
+.\.venv\Scripts\python.exe experiments\lab_profile.py
+node --experimental-strip-types experiments/future.mjs
 .\.venv\Scripts\python.exe experiments\deadlines.py
 .\.venv\Scripts\python.exe experiments\decisions.py
 .\.venv\Scripts\python.exe tests\test_models.py -v

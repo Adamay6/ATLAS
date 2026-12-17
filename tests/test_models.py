@@ -13,7 +13,7 @@ import numpy as np
 from behavior import fit
 from compare import validate
 from decisions import data, payload
-from finance import feature_rows, finance, interval, metric, origins, v1
+from finance import feature_rows, finance, interval, metric, origins, segment_errors, v1
 from language import available, pdf, semantic
 from pydantic import ValidationError
 from schedule import solve
@@ -54,11 +54,61 @@ class Pipelines(unittest.TestCase):
         first = self.r["models"][0]
         changed = finance(p)["models"][0]
         self.assertEqual(first["best"], changed["best"])
+        self.assertEqual(first["diagnostics"], changed["diagnostics"])
         for name, s in first["scores"].items():
             self.assertEqual(s["validation"], changed["scores"][name]["validation"])
             self.assertEqual(
+                s["segments"]["validation"], changed["scores"][name]["segments"]["validation"]
+            )
+            self.assertEqual(
                 s["points"][-4]["estimate"], changed["scores"][name]["points"][-4]["estimate"]
             )
+
+    def test_fixed_cutoff_curve_and_ablation(self):
+        self.assertGreater(self.r["matrixBytes"], np.asarray(self.l["daily"]).nbytes)
+        for model in self.r["models"]:
+            h = model["h"]
+            valid, test = origins(len(self.l["daily"]), h)
+            diag = model["diagnostics"]
+            self.assertEqual(diag["cutoff"], valid[0])
+            self.assertEqual(diag["n"], len(valid))
+            self.assertLessEqual(max(valid) + h, min(test))
+            sizes = [item["origins"] for item in diag["curve"]]
+            self.assertEqual(sizes, sorted(set(sizes)))
+            self.assertEqual(len(sizes), 4)
+            self.assertEqual(sizes[-1], len(range(30, valid[0] - h + 1, 2)))
+            self.assertEqual(len(diag["ablation"]), 4)
+            full = diag["curve"][-1]
+            for entry in diag["ablation"]:
+                self.assertAlmostEqual(entry["delta"], entry["mae"] - full["validation"])
+            self.assertEqual(
+                model["stateBytes"], len(json.dumps(model["state"], separators=(",", ":")).encode())
+            )
+
+    def test_segments_do_not_mix_validation_and_test(self):
+        expected = [dict(n=2, mae=2, bias=-1), dict(n=2, mae=3, bias=3)]
+        self.assertEqual(segment_errors([[1, 1], [-3, 5]]), expected)
+        for model in self.r["models"]:
+            for score in model["scores"].values():
+                for split in ("validation", "test"):
+                    values = score["segments"][split]
+                    self.assertEqual(len(values), len(self.l["categories"]))
+                    self.assertTrue(all(v["n"] == score[split]["n"] for v in values))
+                    errors = [
+                        p["estimate"] - p["actual"] for p in score["points"] if p["split"] == split
+                    ]
+                    self.assertAlmostEqual(sum(v["bias"] for v in values), np.mean(errors))
+
+    def test_v2_models_without_diagnostics_remain_usable(self):
+        old = deepcopy(self.r["models"])
+        for model in old:
+            del model["diagnostics"], model["stateBytes"]
+            for score in model["scores"].values():
+                del score["segments"]
+        replay = finance(dict(self.l, models=old), False)
+        for first, restored in zip(self.r["models"], replay["models"]):
+            self.assertAlmostEqual(first["balance"], restored["balance"])
+            self.assertNotIn("diagnostics", restored)
 
     def test_inference_roundtrip_and_committed_cash(self):
         p = deepcopy(self.l)
@@ -74,6 +124,8 @@ class Pipelines(unittest.TestCase):
         p = dict(self.l, daily=[[0.0] * 20])
         for r in finance(p)["models"]:
             self.assertFalse(r["eligible"])
+            self.assertIsNone(r["diagnostics"])
+            self.assertIsNone(r["scores"]["V1"]["segments"])
             self.assertIsNone(r["risk"])
             self.assertIsNone(r["low"])
         with self.assertRaises(ValidationError):

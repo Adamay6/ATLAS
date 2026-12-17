@@ -21,6 +21,18 @@ La meilleure référence simple par MAE de validation est comparée à Ridge pui
 
 Le risque final est la fraction des résidus signés passés, réel moins estimé, excédant le solde prévu. Minimum huit résidus. Cette fréquence est grossière et conditionnelle à des flux fixes. Les bandes nécessitent cinq résidus arrivés à terme et ne couvrent pas les retards de paie. Voir la couverture réalisée dans [BENCHMARKS](BENCHMARKS.md).
 
+### Diagnostics ajoutés au ML Lab V3
+
+Le modèle financier conserve les candidats, hyperparamètres et règles de sélection de la famille 2.0. Les diagnostics complémentaires sont descriptifs. Une expérience d’ablation favorable ne suffit pas pour remplacer une méthode après avoir vu les résultats sur le même historique.
+
+**Courbe Ridge.** Couper l’entraînement avant la première origine de validation. Parmi les origines dont la cible est déjà connue, garder les 25 %, 50 %, 75 % puis 100 % les plus récentes, arrondis au supérieur. Réajuster le scaler et Ridge pour chaque taille et mesurer la MAE du total en euros sur les origines d’apprentissage puis sur le même ensemble de validation. Les caractéristiques des dates de validation sont mises à jour avec les observations antérieures à chacune d’elles. Les paramètres restent figés dans ce diagnostic. Les écarts à la comparaison principale sont attendus, car celle-ci réajuste à chaque origine.
+
+**Ablation.** Réentraîner à taille complète en retirant successivement les six variables calendaires, les huit statistiques des dépenses variables, le contexte des flux passés puis l’identité de catégorie. L’écart est la MAE réduite moins la MAE complète. Dans le [profil synthétique](experiments/lab_profile.json), retirer le calendrier à 30 jours dégrade la MAE de 6,31 €, alors qu’à 90 jours le retrait l’améliore de 178,24 €. Les huit origines sont peu nombreuses et les longues fenêtres se recouvrent. Ce contraste justifie de conserver les références simples dans le comparatif.
+
+**Segments et calibration.** Pour chaque catégorie, le biais moyen est calculé dans le sens estimation moins observation. La somme des biais est le biais global. Les MAE par catégorie ne s’additionnent pas directement car les erreurs peuvent se compenser. Les tableaux d’origines permettent de vérifier chaque intervalle et les dates auxquelles sa calibration était impossible. Avec quatre origines de test, une seule erreur de couverture déplace la fréquence de 25 points lorsque les quatre intervalles sont présents.
+
+**Coûts.** Le profilage s’effectue sur 548 jours synthétiques, un thread BLAS, dans un processus déjà lancé. Il chronomètre séparément cinq entraînements et vingt reprises intégrales des paramètres, tous horizons et détection de dérive compris. Le pic `tracemalloc` est recueilli sur un autre entraînement et exclut les allocations natives non tracées, le chargement initial et l’interface. Une règle sans paramètres appris contient seulement l’objet JSON vide.
+
 ### Surveillance
 
 - Le seuil robuste d’une opération est la médiane augmentée du maximum entre 3 × 1,4826 × MAD, 75 % de la médiane et 5 €. Au moins six débits antérieurs de la catégorie.

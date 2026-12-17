@@ -5,7 +5,7 @@ import { add, eur, fmt, num, today, all, desc, gap, sum } from "../core"
 import { finances, anomaly } from "../money"
 import { saveFile } from "../io"
 import { cats, ledger, signature } from "./data"
-import type { Report, Run, Model } from "./data"
+import type { Report, Run, Model, Score, Diagnostics } from "./data"
 import { Offline, Scale, Histogram, pct, Plot, Expert, useCompute } from "./Common"
 import { Habits } from "./Planner"
 
@@ -18,6 +18,274 @@ const models: Record<string, string> = {
     "Gradient boosting, 28 arbres de profondeur 2, pas 0,09, 10 lignes par feuille au minimum. Importance par réduction d’impureté.",
 }
 const labels = ["7 jours", "30 jours", "90 jours"]
+
+function Dataset({ payload }: { payload: ReturnType<typeof ledger> }) {
+  const { daily, start, categories } = payload
+  const [category, select] = useState(-1)
+  const [page, change] = useState(0)
+  const k = categories.length
+  const size = 14
+  const pageCount = Math.ceil(daily.length / size)
+  const at = Math.min(page, pageCount - 1)
+  const end = daily.length - at * size
+  const from = Math.max(0, end - size)
+  const values = daily.map((row, i) => {
+    const total = (offset: number) =>
+      category < 0 ? sum(row.slice(offset, offset + k), (v) => v) : row[offset + category]
+    return {
+      date: add(start, i),
+      amount: total(0),
+      count: total(k),
+      fixed: row[2 * k],
+      income: row[2 * k + 1],
+    }
+  })
+  const active = values.filter((v) => v.count > 0).length
+  return (
+    <Card title="Jeu de données actuel" action={<Tag c="iris">{num(k, 0)} catégories</Tag>}>
+      <details className="lab-info">
+        <summary>Explorer les montants quotidiens et la fréquence des achats</summary>
+        <p>
+          Les jours sans saisie valent zéro et peuvent fausser les mesures. Les montants fixes et
+          revenus, toutes catégories confondues, décrivent le contexte. Les virements internes sont
+          exclus.
+        </p>
+        <div className="lab-form">
+          <label>
+            Catégorie des dépenses variables
+            <select value={category} onChange={(event) => select(Number(event.target.value))}>
+              <option value={-1}>Toutes les catégories</option>
+              {categories.map((name, i) => (
+                <option value={i} key={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <Stats
+          items={[
+            ["Jours actifs", active + " / " + daily.length],
+            [
+              "Achats",
+              num(
+                sum(values, (v) => v.count),
+                0,
+              ),
+            ],
+            ["Dépenses variables", eur(sum(values, (v) => v.amount))],
+            ["Moyenne quotidienne", eur(sum(values, (v) => v.amount) / daily.length)],
+          ]}
+        />
+        <div className="spread wrap">
+          <Btn kind="small" disabled={at + 1 === pageCount} onClick={() => change(at + 1)}>
+            Plus anciens
+          </Btn>
+          <span aria-live="polite">
+            Jours {from + 1} à {end} sur {daily.length}
+          </span>
+          <Btn kind="small" disabled={!at} onClick={() => change(at - 1)}>
+            Plus récents
+          </Btn>
+        </div>
+        <div className="lab-scroll" tabIndex={0} role="region" aria-label="Journal agrégé par jour">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Variables</th>
+                <th>Achats</th>
+                <th>Débits fixes</th>
+                <th>Revenus</th>
+              </tr>
+            </thead>
+            <tbody>
+              {values.slice(from, end).map((v) => (
+                <tr key={v.date}>
+                  <th scope="row">{v.date}</th>
+                  <td>{eur(v.amount)}</td>
+                  <td>{v.count}</td>
+                  <td>{eur(v.fixed)}</td>
+                  <td>{eur(v.income)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </Card>
+  )
+}
+
+function Learning({ data, start }: { data: Diagnostics; start: string }) {
+  const complete = data.curve[data.curve.length - 1]
+  return (
+    <div className="grid2">
+      <Card title="Courbe d’apprentissage · Ridge">
+        <p>
+          Erreur absolue moyenne en euros pour quatre tailles d’apprentissage. Chaque point reprend les
+          origines les plus récentes avant le {fmt(add(start, data.cutoff))}. Les {data.n} dates de
+          validation restent identiques.
+        </p>
+        <Plot
+          zero
+          legend="MAE validation"
+          real="MAE apprentissage"
+          dots={data.curve.map((v) => ({
+            name: String(v.origins),
+            value: v.validation,
+            actual: v.train,
+            extra: " · origines",
+          }))}
+        />
+        <details className="lab-info">
+          <summary>Lire les valeurs de la courbe</summary>
+          <div
+            className="lab-scroll"
+            tabIndex={0}
+            role="region"
+            aria-label="Erreurs selon la taille de l’apprentissage"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>Origines</th>
+                  <th>Apprentissage</th>
+                  <th>Validation</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.curve.map((v) => (
+                  <tr key={v.origins}>
+                    <th scope="row">{v.origins}</th>
+                    <td>{eur(v.train)}</td>
+                    <td>{eur(v.validation)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </Card>
+      <Card title="Ablation · Ridge">
+        <p>
+          MAE de validation avec toutes les variables et {complete.origins} origines d’apprentissage,{" "}
+          <b>{eur(complete.validation)}</b>. Chaque ligne réentraîne Ridge en retirant un groupe. Un
+          écart positif indique une dégradation.
+        </p>
+        <div
+          className="lab-scroll"
+          tabIndex={0}
+          role="region"
+          aria-label="Ablation par groupe de variables"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Groupe retiré</th>
+                <th>MAE</th>
+                <th>Écart</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.ablation.map((v) => (
+                <tr key={v.name}>
+                  <th scope="row">{v.name}</th>
+                  <td>{eur(v.mae)}</td>
+                  <td>
+                    {v.delta > 0 ? "+" : ""}
+                    {eur(v.delta)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Ces deux diagnostics utilisent une coupure fixe avant validation. La comparaison principale
+          réajuste les modèles à chaque date. Seule cette comparaison sert à choisir le modèle.
+        </p>
+      </Card>
+    </div>
+  )
+}
+
+function Segments({ score, name }: { score: Score; name: string }) {
+  const segments = score.segments
+  if (!segments) return null
+  return (
+    <Card title={"Erreurs par catégorie · " + name}>
+      <p>
+        Le biais moyen mesure l’estimation moins l’observation. Une valeur positive indique une
+        surestimation. Les erreurs des différentes catégories peuvent se compenser dans le total.
+      </p>
+      <div className="lab-scroll" tabIndex={0} role="region" aria-label="Comparaison des segments">
+        <table>
+          <thead>
+            <tr>
+              <th>Catégorie</th>
+              <th>MAE validation</th>
+              <th>MAE test</th>
+              <th>Biais test</th>
+              <th>Dates test</th>
+            </tr>
+          </thead>
+          <tbody>
+            {segments.test.map((s, i) => (
+              <tr key={cats[i]}>
+                <th scope="row">{cats[i]}</th>
+                <td>{eur(segments.validation[i].mae)}</td>
+                <td>{eur(s.mae)}</td>
+                <td>
+                  {s.bias > 0 ? "+" : ""}
+                  {eur(s.bias)}
+                </td>
+                <td>{s.n}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <details className="lab-info">
+        <summary>Vérifier les prédictions, écarts et intervalles par date</summary>
+        <div
+          className="lab-scroll"
+          tabIndex={0}
+          role="region"
+          aria-label="Résultats détaillés par origine"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Origine</th>
+                <th>Échantillon</th>
+                <th>Prévision</th>
+                <th>Réel</th>
+                <th>Écart</th>
+                <th>Borne basse</th>
+                <th>Borne haute</th>
+              </tr>
+            </thead>
+            <tbody>
+              {score.points.map((p) => (
+                <tr key={p.date}>
+                  <th scope="row">{p.date}</th>
+                  <td>{p.split}</td>
+                  <td>{eur(p.estimate)}</td>
+                  <td>{eur(p.actual)}</td>
+                  <td>{eur(p.estimate - p.actual)}</td>
+                  <td>{p.low == null ? "—" : eur(p.low)}</td>
+                  <td>{p.high == null ? "—" : eur(p.high)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </Card>
+  )
+}
+
 function ModelView({ m, report }: { m: Model; report: Report }) {
   const { d } = useApp()
   const [compare, select] = useState(m.best)
@@ -54,7 +322,7 @@ function ModelView({ m, report }: { m: Model; report: Report }) {
                 </b>
               )}
             </p>
-            <div className="lab-scroll">
+            <div className="lab-scroll" role="region" aria-label="Métriques des modèles" tabIndex={0}>
               <table>
                 <thead>
                   <tr>
@@ -71,7 +339,9 @@ function ModelView({ m, report }: { m: Model; report: Report }) {
                   {Object.entries(m.scores).map(([name, s]) => (
                     <tr key={name} data-primary={name === m.best}>
                       <td>
-                        <button onClick={() => select(name)}>{name}</button>
+                        <button aria-pressed={name === key} onClick={() => select(name)}>
+                          {name}
+                        </button>
                       </td>
                       <td>{eur(s.validation!.mae)}</td>
                       <td>{eur(s.test!.mae)}</td>
@@ -107,7 +377,8 @@ function ModelView({ m, report }: { m: Model; report: Report }) {
                 Validation · RMSE {eur(score.validation!.rmse)}, WAPE {pct(score.validation!.wape)},
                 couverture {pct(score.validation!.coverage)} sur {score.validation!.intervalN}{" "}
                 intervalles. Temps cumulé d’ajustement {num(score.trainMs, 3)} ms, inférence{" "}
-                {num(score.inferMs, 3)} ms.
+                {num(score.inferMs, 3)} ms. La couverture vise 80 % des montants observés. Avec seulement
+                quatre dates de test, son estimation reste fragile.
               </p>
             )}
           </>
@@ -140,6 +411,13 @@ function ModelView({ m, report }: { m: Model; report: Report }) {
               {imp ? "lignes catégorie × origine" : "jours consultés"} · ajustement {num(m.trainMs, 3)}{" "}
               ms · inférence {num(m.inferMs, 3)} ms.
             </p>
+            {m.stateBytes != null && report.matrixBytes != null && (
+              <p>
+                Paramètres JSON {num(m.stateBytes, 0)} octets · matrices du journal et des
+                caractéristiques {num(report.matrixBytes / 1024, 1)} Kio. Ces tailles excluent le reste
+                de la mémoire du processus.
+              </p>
+            )}
             {imp ? (
               <>
                 <Scale
@@ -161,6 +439,19 @@ function ModelView({ m, report }: { m: Model; report: Report }) {
             </details>
           </Card>
         </div>
+      )}
+      {d.lab?.expert && m.eligible && (
+        <>
+          <Segments score={score} name={key} />
+          {m.diagnostics ? (
+            <Learning data={m.diagnostics} start={report.start} />
+          ) : (
+            <p>
+              Cette archive ne contient pas la courbe d’apprentissage. Un nouvel entraînement la
+              calculera.
+            </p>
+          )}
+        </>
       )}
     </>
   )
@@ -393,6 +684,7 @@ export function Forecasts({ lab = false }: { lab?: boolean }) {
           </p>
         )}
       </Card>
+      {lab && d.lab?.expert && <Dataset payload={payload} />}
       {current && m && (
         <>
           <Tabs items={labels} value={h} set={horizon} />
@@ -506,7 +798,7 @@ export function LabPage() {
       <Title
         text="ML Lab"
         hint={
-          "ATLAS 2.0  ·  " +
+          "ATLAS 3.0  ·  " +
           (engine.online ? "Intelligence locale · CPU" : "Standard") +
           "  ·  " +
           (d.mode === "demo" ? "Démonstration" : "Personnel")

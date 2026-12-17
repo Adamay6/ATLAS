@@ -1,6 +1,7 @@
 """Prévision directe par horizon. Les indices d'origine désignent le premier jour inconnu."""
 
 import calendar
+import json
 from datetime import date, timedelta
 from time import perf_counter
 
@@ -128,6 +129,15 @@ def interval(points, t, h):
     return float(np.quantile(errors, 0.8, method="higher")) if len(errors) >= 5 else None
 
 
+def segment_errors(errors):
+    """Un écart par origine et catégorie. Aucun mélange validation/test."""
+    matrix = np.asarray(errors)
+    return [
+        dict(n=len(col), mae=float(np.abs(col).mean()), bias=float(col.mean()))
+        for col in matrix.T
+    ]
+
+
 def learn(name, x, y):
     if name == "Ridge":
         scale = StandardScaler().fit(x)
@@ -190,6 +200,42 @@ def inference(name, state, history, x, h, k, food):
     return np.array(out)
 
 
+def ridge_diagnostics(features, acc, h, valid):
+    """Étude séparée, à origine de coupure fixe. Aucune utilisation du test."""
+    # Toutes les cibles d'ajustement sont entièrement observées à la première
+    # date de validation. Les données récentes sont communes aux quatre tailles.
+    train = np.arange(30, valid[0] - h + 1, 2)
+    check = np.asarray(valid)
+    cols = np.arange(features.shape[-1])
+
+    def measure(indices, keep):
+        x = features[indices - 30][:, :, keep]
+        y = acc[indices + h] - acc[indices]
+        state = learn("Ridge", x.reshape(-1, len(keep)), y.ravel())
+
+        def loss(inputs, target):
+            predicted = inference("Ridge", state, None, inputs, h, y.shape[1], 0)
+            return float(np.abs((predicted - target).sum(axis=1)).mean())
+
+        return loss(x, y), loss(features[check - 30][:, :, keep], acc[check + h] - acc[check])
+
+    curve = []
+    for step in (1, 2, 3, 4):
+        recent = train[-((step * len(train) + 3) // 4) :]
+        fit, validation = measure(recent, cols)
+        curve.append(dict(origins=len(recent), train=fit, validation=validation))
+    ablation = []
+    for name, keep in [
+        ("Calendrier", cols[6:]),
+        ("Historique variable", np.r_[cols[:6], cols[14:]]),
+        ("Flux fixes et revenus", np.r_[cols[:14], cols[16:]]),
+        ("Identité de catégorie", cols[:16]),
+    ]:
+        _, mae = measure(train, keep)
+        ablation.append(dict(name=name, mae=mae, delta=mae - curve[-1]["validation"]))
+    return dict(cutoff=valid[0], n=len(valid), curve=curve, ablation=ablation)
+
+
 def train_one(data, a, features, h):
     n, k = len(a), len(data.categories)
     valid, test = origins(n, h)
@@ -213,6 +259,7 @@ def train_one(data, a, features, h):
     scores = {}
     for name in methods:
         points = []
+        errors = []
         elapsed = 0
         infer = 0
         for t in valid + test if eligible else []:
@@ -224,7 +271,9 @@ def train_one(data, a, features, h):
             elapsed += ready - begin
             total = float(predicted.sum())
             radius = interval(points, t, h)
-            actual = float((acc[t + h] - acc[t]).sum())
+            actual_by_cat = acc[t + h] - acc[t]
+            errors.append(predicted - actual_by_cat)
+            actual = float(actual_by_cat.sum())
             points.append(
                 dict(
                     origin=t,
@@ -242,6 +291,10 @@ def train_one(data, a, features, h):
             points=points,
             trainMs=elapsed * 1000,
             inferMs=infer * 1000,
+            segments=dict(
+                validation=segment_errors(errors[: len(valid)]),
+                test=segment_errors(errors[len(valid) :]),
+            ) if eligible else None,
         )
     best = "V1"
     if eligible:
@@ -268,6 +321,8 @@ def train_one(data, a, features, h):
         best=best,
         scores=scores,
         state=state,
+        stateBytes=len(json.dumps(state, separators=(",", ":"), allow_nan=False).encode("utf-8")),
+        diagnostics=ridge_diagnostics(features, acc, h, valid) if eligible else None,
         trainMs=ms,
         rows=len(range(30, n - h + 1, 2)) * k
         if best in ("Boosting", "Ridge")
@@ -345,6 +400,7 @@ def finance(payload, training=True):
     drift, unusual = changes(a, len(data.categories))
     return dict(
         days=len(a),
+        matrixBytes=a.nbytes + features.nbytes,
         start=str(data.start),
         active=int(np.count_nonzero(a[:, : len(data.categories)].sum(1))),
         models=[forecast(m, data, a, features) for m in models],
