@@ -182,9 +182,9 @@ export function Settings() {
             <p>
               Les données sont enregistrées dans ce navigateur pour cette adresse. Le moteur facultatif
               calcule sur ce PC. Les sauvegardes peuvent inclure le texte du CV, les observations et les
-              modèles. Les modèles financiers sont à recalculer après restauration. Le stockage IndexedDB
-              et les exports ne sont pas chiffrés par ATLAS. Utilise un compte Windows privé et conserve
-              une copie des sauvegardes dans un endroit sûr.
+              modèles. Les modèles financiers et comportementaux sont à recalculer après restauration. Le
+              stockage IndexedDB et les exports ne sont pas chiffrés par ATLAS. Utilise un compte Windows
+              privé et conserve une copie des sauvegardes dans un endroit sûr.
             </p>
             <p>
               Effacer les données du site ou utiliser la navigation privée peut entraîner une perte. Les

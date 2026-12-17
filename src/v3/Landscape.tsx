@@ -228,7 +228,7 @@ export function Landscape({ day, light }: { day: boolean; light: boolean }) {
       )
       const w = (c.width = Math.round(c.clientWidth * ratio)),
         h = (c.height = Math.round(c.clientHeight * ratio))
-      const ctx = c.getContext("2d", { alpha: false })
+      const ctx = c.getContext("2d", { alpha: false, willReadFrequently: true })
       if (ctx && w && h) paint(ctx, w, h, day, light)
     }
     draw()
@@ -242,7 +242,9 @@ export function Landscape({ day, light }: { day: boolean; light: boolean }) {
       pending = window.setTimeout(draw, 160)
     })
     observer.observe(c)
+    c.addEventListener("contextrestored", draw)
     return () => {
+      c.removeEventListener("contextrestored", draw)
       observer.disconnect()
       clearTimeout(pending)
     }

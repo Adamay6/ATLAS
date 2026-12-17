@@ -1,4 +1,4 @@
-const cacheName = "atlas-8e195c39af45"
+const cacheName = "atlas-8be011ac94e7"
 const paths = ["/", "/manifest.webmanifest", "/icon-192.png", "/icon-512.png"]
 self.addEventListener("install", (e) =>
   e.waitUntil(

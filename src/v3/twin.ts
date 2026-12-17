@@ -165,7 +165,7 @@ export function attention(d: Data, t = today()): Hint[] {
     items.push({
       label: "Décision ouverte",
       message: "Un nouveau travail de 20 h par semaine",
-      priority: 81,
+      priority: 71,
       page: "Futurs",
     })
   return items.sort((a, b) => b.priority - a.priority)

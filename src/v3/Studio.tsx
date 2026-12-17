@@ -102,6 +102,13 @@ export function Studio({ children, light, toggle, count, writing, openSearch }: 
     [last, result] = useState<Response>(),
     [calculating, think] = useState(false),
     [mood, feel] = useState<NovaState>("idle")
+  const [narrow, setNarrow] = useState(innerWidth <= 370)
+  useEffect(() => {
+    const q = matchMedia("(max-width:370px)")
+    const onResize = () => setNarrow(q.matches)
+    q.addEventListener("change", onResize)
+    return () => q.removeEventListener("change", onResize)
+  }, [])
   const input = useRef<HTMLInputElement>(null),
     timer = useRef(0),
     calc = useRef(0)
@@ -114,7 +121,7 @@ export function Studio({ children, light, toggle, count, writing, openSearch }: 
   const hints = useMemo(() => attention(d, t), [d, t]),
     agenda = useMemo(() => events(d).filter((r) => r.date === t && !r.done), [d, t]),
     goal = all(d, "goal").find((g) => g.group === "Finances") ?? all(d, "goal")[0]
-  const nudge = a.proactive !== "quiet" && a.snoozed !== t ? hints[0] : undefined
+
   const name = profile(d).title.split(" ")[0],
     welcome = lang.hello + (profile(d).title === "Mon profil" ? "" : ", " + name) + "."
   function react(m: NovaState, ms = 1600) {
@@ -244,7 +251,7 @@ export function Studio({ children, light, toggle, count, writing, openSearch }: 
           placeholder={
             voice.listening
               ? "Parle maintenant…"
-              : innerWidth <= 370
+              : narrow
                 ? lang === fr
                   ? "Ta question…"
                   : "Ask me…"
@@ -323,6 +330,10 @@ export function Studio({ children, light, toggle, count, writing, openSearch }: 
   const activeHint =
     agenda.find((r) => r.time && r.time >= new Date().toTimeString().slice(0, 5)) ||
     agenda.find((r) => !r.time)
+  const freshHints = hints.filter(
+    (v) => !v.record || (v.record.id !== goal?.id && v.record.id !== activeHint?.id),
+  )
+  const nudge = a.proactive !== "quiet" && a.snoozed !== t ? freshHints[0] : undefined
   const handle = () => {
     if (!nudge) return
     if (a.proactive === "detailed") expand(true)
@@ -499,7 +510,8 @@ export function Studio({ children, light, toggle, count, writing, openSearch }: 
                   <span>
                     <small>
                       {a.proactive === "detailed"
-                        ? Math.min(3, hints.length) + " points à explorer"
+                        ? Math.min(3, freshHints.length) +
+                          (freshHints.length > 1 ? " points à explorer" : " point à explorer")
                         : nudge.label}
                     </small>
                     <b>{nudge.message}</b>
@@ -588,7 +600,7 @@ export function Studio({ children, light, toggle, count, writing, openSearch }: 
       {digest && (
         <Modal title="À voir aujourd’hui" close={() => expand(false)}>
           <div className="menu">
-            {hints.slice(0, 3).map((v, i) => (
+            {freshHints.slice(0, 3).map((v, i) => (
               <button
                 key={i}
                 onClick={() => {

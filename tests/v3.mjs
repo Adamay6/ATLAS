@@ -4,7 +4,11 @@ import { mkdirSync } from "node:fs"
 const root = process.env.ATLAS_URL || "http://127.0.0.1:4183/"
 const shots = process.env.SHOTS
 if (shots) mkdirSync(shots, { recursive: true })
-const b = await chromium.launch({ channel: process.env.BROWSER || "chrome", headless: true })
+const b = await chromium.launch({
+  channel: process.env.BROWSER || "chrome",
+  headless: true,
+  args: ["--mute-audio"],
+})
 const errors = []
 const p = await b.newPage({
   locale: "fr-FR",
@@ -24,7 +28,20 @@ const button = (name) => p.getByRole("button", { name, exact: true }).first()
 const click = (name) => button(name).click()
 const shot = async (name, w = 1440, h = 940) => {
   await p.setViewportSize({ width: w, height: h })
-  await p.waitForTimeout(730)
+  await p.waitForTimeout(name === "small" ? 1800 : 780)
+  await p.evaluate(
+    () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+  )
+  if (["small", "mobile", "home", "laptop", "dark"].includes(name)) {
+    await p.waitForFunction(() =>
+      [".creatureV canvas", ".landscape"].every((k) => {
+        const c = document.querySelector(k)
+        if (!c || !c.width || !c.height) return false
+        const [r, g, b, a] = c.getContext("2d").getImageData(c.width / 2, c.height / 2, 1, 1).data
+        return a > 100 && r + g + b > 32
+      }),
+    )
+  }
   const issues = await p.evaluate(() => ({
     w: document.documentElement.scrollWidth,
     txt: document.body.innerText.slice(0, 40),
@@ -40,6 +57,8 @@ try {
   await button("Parler à Nova").waitFor()
   await p.waitForTimeout(1250)
   await shot("home")
+  const labels = await p.locator(".briefV button b").allTextContents()
+  assert.equal(new Set(labels).size, labels.length)
   await shot("laptop", 1280, 720)
   await shot("mobile", 390, 844)
   await click("Thème sombre")
@@ -107,6 +126,7 @@ try {
   await click("Importer")
   await shot("imports")
   await click("Accueil")
+  await button("Parler à Nova").waitFor()
   await shot("small", 320, 740)
   assert.deepEqual(errors, [])
 } catch (e) {

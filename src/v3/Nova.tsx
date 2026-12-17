@@ -180,7 +180,7 @@ export function Nova({
   useLayoutEffect(() => {
     if (!active) return
     const canvas = element.current!
-    const ctx = canvas.getContext("2d")
+    const ctx = canvas.getContext("2d", { willReadFrequently: true })
     if (!ctx) return
     const media = window.matchMedia("(prefers-reduced-motion: reduce)")
     const input: Signal = { x: 0, y: 0, over: false, beat: 10, touch: 10, blink: 0 }
@@ -281,6 +281,7 @@ export function Nova({
     resize()
     const sizeObserver = new ResizeObserver(resize)
     sizeObserver.observe(canvas)
+    canvas.addEventListener("contextrestored", reset)
     const visibility = new IntersectionObserver(([entry]) => {
       if (visible === entry.isIntersecting) return
       visible = entry.isIntersecting
@@ -299,6 +300,7 @@ export function Nova({
     return () => {
       refresh.current = () => {}
       cancelAnimationFrame(frame)
+      canvas.removeEventListener("contextrestored", reset)
       sizeObserver.disconnect()
       visibility.disconnect()
       media.removeEventListener("change", onMedia)
