@@ -29,7 +29,7 @@ export function category(s: string) {
   const rules = [
     /carrefour|lidl|courses|restau|food|marché|crous|auchan|boulangerie|intermarch|épicerie|monoprix/i,
     /loyer|edf|eau |habitation/i,
-    /tisséo|tisseo|sncf|train|uber|bus |métro/i,
+    /transport|tisséo|tisseo|sncf|train|uber|bus |métro/i,
     /spotify|netflix|abonnement|mobile|orange|free /i,
     /cinéma|concert|loisir|sport/i,
     /pharma|médecin|santé/i,

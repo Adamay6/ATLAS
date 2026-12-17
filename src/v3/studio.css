@@ -1,0 +1,675 @@
+/* ATLAS • Lac des possibles */
+:root {
+  --bg: #111f32;
+  --nav: #132538;
+  --card: #1c3045;
+  --inset: #243b50;
+  --hover: #27435b;
+  --line: #ffffff20;
+  --soft: #263d51;
+  --txt: #f2f7ff;
+  --dim: #c1d0e0;
+  --faint: #a5bdd0;
+  --lime: #87e3c9;
+  --mint: #6ee6be;
+  --iris: #c2b9ff;
+  --glass: #11283edb;
+  --rim: #ffffff32;
+  --light: #1a334ed6;
+  --shade: #050e2673;
+  --action: #a4ecdb;
+  --on: #0b373b;
+  --r: 24px;
+  --bend: 36px;
+  --gap: 21px;
+  --depth: 0 12px 40px -18px var(--shade);
+  --float: 0 10px 32px -10px var(--shade), inset 0 1px 1px var(--rim);
+  --ease: cubic-bezier(0.17, 0.8, 0.25, 1);
+  --scene: clamp(700px, 100svh, 1180px);
+  --mast: clamp(73px, 9svh, 100px);
+}
+:root.light {
+  --bg: #f0f5f6;
+  --nav: #e9f2f4;
+  --card: #ffffffed;
+  --inset: #eaf1f3;
+  --hover: #e6eff1;
+  --line: #1e43591b;
+  --soft: #e6edef;
+  --txt: #142f45;
+  --dim: #486178;
+  --faint: #536e82;
+  --lime: #156957;
+  --mint: #086b5b;
+  --blue: #245f9c;
+  --iris: #6155a0;
+  --rose: #ad3651;
+  --amber: #905414;
+  --glass: #ffffffa8;
+  --rim: #ffffffdc;
+  --light: #ffffffeb;
+  --shade: #26485536;
+  --action: #18394c;
+  --on: #fff;
+}
+html,
+body {
+  min-width: 300px;
+}
+body {
+  font-feature-settings: "cv11";
+  overscroll-behavior-x: none;
+}
+.studio {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+}
+.skipV {
+  position: absolute;
+  top: -120px;
+  left: 1em;
+}
+.skipV:focus {
+  top: 0;
+  z-index: 10;
+  background: var(--card);
+  padding: 12px;
+}
+.studio main:focus {
+  outline: none;
+}
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  pointer-events: none;
+}
+.mast,
+.leftV,
+.wordV,
+.topV,
+.modeV,
+.toolsV,
+.topV button,
+.toolsV button,
+.plusV,
+.dateV,
+.prompts,
+.prompts button,
+.askV,
+.briefV,
+.briefV button,
+.briefV i,
+.homeFoot,
+.homeFoot > *,
+.footV,
+.statusV {
+  display: flex;
+  align-items: center;
+}
+.mast {
+  position: relative;
+  z-index: 5;
+  height: var(--mast);
+  justify-content: space-between;
+  padding: 0 clamp(20px, 3.8vw, 82px);
+  max-width: 1850px;
+  margin: auto;
+}
+.leftV {
+  gap: 20px;
+}
+.wordV {
+  gap: 10px;
+  font: 800 21px var(--display);
+  letter-spacing: 0.14em;
+}
+.mark {
+  width: 37px;
+  height: 36px;
+  color: var(--txt);
+}
+.modeV {
+  gap: 7px;
+  line-height: 1;
+  font-size: 12px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--glass) 62%, transparent);
+  padding: 8px 11px;
+  border: 1px solid var(--rim);
+  border-radius: 24px;
+}
+.modeV svg {
+  width: 13px;
+  height: 13px;
+}
+.modeV i {
+  width: 6px;
+  height: 6px;
+  border-radius: 12px;
+  background: var(--mint);
+}
+.topV {
+  gap: 2px;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 50px;
+  border: 1px solid var(--rim);
+  background: color-mix(in srgb, var(--glass) 72%, transparent);
+  padding: 5px;
+  box-shadow: var(--depth);
+  backdrop-filter: blur(16px);
+}
+.topV button {
+  font-weight: 550;
+  font-size: 13px;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 36px;
+  line-height: 1.3;
+}
+.topV button svg {
+  width: 17px;
+  height: 17px;
+}
+.topV button:hover,
+.toolsV .icon:hover,
+.modeV:hover {
+  background: var(--glass);
+}
+.topV button[aria-current] {
+  background: var(--card);
+  box-shadow: 0 3px 12px #16334614;
+}
+.toolsV {
+  gap: 6px;
+}
+.toolsV .btn.icon,
+.plusV {
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  justify-content: center;
+  position: relative;
+  color: inherit;
+}
+.toolsV svg {
+  width: 19px;
+  height: 19px;
+}
+.plusV {
+  background: var(--action);
+  color: var(--on);
+  margin-left: 7px;
+  box-shadow: var(--depth);
+}
+.plusV:hover,
+.sendV:hover {
+  scale: 1.05;
+}
+.toolsV .ping {
+  background: #e58652;
+  right: 8px;
+  top: 7px;
+}
+.atHome {
+  height: var(--scene);
+  background: #193149;
+}
+.light .atHome {
+  background: #d6e8ed;
+}
+.atHome main {
+  height: calc(var(--scene) - var(--mast));
+  max-width: 1580px;
+  padding: 0 4vw;
+  align-items: center;
+  gap: 0;
+  justify-content: flex-start;
+}
+.greeting {
+  text-align: center;
+  z-index: 1;
+  margin-top: clamp(9px, calc(4svh - 17px), 46px);
+  user-select: text;
+  max-width: 100%;
+}
+.dateV {
+  width: max-content;
+  margin: auto;
+  gap: 7px;
+  font: 550 14px var(--body);
+  color: var(--dim);
+}
+.dateV svg {
+  width: 18px;
+  height: 18px;
+  color: var(--amber);
+}
+.greeting h1 {
+  font-size: clamp(38px, 5.6svh, 70px);
+  font-weight: 650;
+  line-height: 1.16;
+  letter-spacing: -0.054em;
+  margin: 9px auto 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.greeting p {
+  font-size: clamp(15px, 1.8svh, 20px);
+  color: var(--dim);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}
+.universe {
+  width: min(94vw, calc(var(--scene) * 1.21), 1200px);
+  position: relative;
+  flex: 1;
+  min-height: 248px;
+  max-height: 550px;
+  isolation: isolate;
+}
+.creatureV {
+  z-index: 1;
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(32%, calc(var(--scene) * 0.345));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.creatureV .mark {
+  width: 32%;
+  height: 32%;
+  opacity: 0.6;
+}
+.creatureV:focus-visible {
+  outline-offset: 0;
+}
+.haloV,
+.haloV:before,
+.haloV:after {
+  position: absolute;
+  inset: 9% 9% 10%;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  pointer-events: none;
+}
+.light .haloV,
+.light .haloV:before,
+.light .haloV:after {
+  border-color: #90b1c048;
+}
+.haloV {
+  box-shadow: inset 0 0 44px #ffffff18;
+  transform: rotate(-5deg);
+  background: radial-gradient(closest-side, #ffffff20, transparent);
+}
+.haloV:before,
+.haloV:after {
+  content: "";
+  inset: -1% 2%;
+  transform: rotate(11deg);
+  border-color: #fff7;
+}
+.haloV:after {
+  inset: -7% 18%;
+  border-color: #fff6;
+  transform: rotate(-1deg);
+}
+.haloV i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fffc;
+  box-shadow: 0 0 12px 3px #fff9;
+  left: 30%;
+  top: 3%;
+  animation: twinkle 5.2s ease-in-out infinite alternate;
+}
+.haloV i:nth-child(2) {
+  left: 64%;
+  top: 100%;
+  animation-delay: -2s;
+}
+.haloV i:nth-child(3) {
+  left: 92%;
+  top: 23%;
+  width: 4px;
+  height: 4px;
+}
+.haloV i:nth-child(4) {
+  left: 27%;
+  top: 74%;
+  animation-delay: -3s;
+}
+.haloV i:nth-child(5) {
+  left: 73%;
+  top: 55%;
+}
+@keyframes twinkle {
+  50% {
+    opacity: 0.42;
+    scale: 0.7;
+  }
+}
+.sphereV {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  translate: -50% -50%;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
+  border-radius: 48%;
+  transition:
+    scale 0.38s var(--ease),
+    filter 0.3s;
+  --size: clamp(66px, calc(var(--scene) * 0.095), 110px);
+}
+.s0 {
+  --x: 25%;
+  --y: 18%;
+}
+.s1 {
+  --x: 75%;
+  --y: 18%;
+}
+.s2 {
+  --x: 10%;
+  --y: 50%;
+}
+.s3 {
+  --x: 90%;
+  --y: 50%;
+}
+.s4 {
+  --x: 25%;
+  --y: 82%;
+}
+.s5 {
+  --x: 75%;
+  --y: 82%;
+}
+.s2,
+.s3 {
+  --size: clamp(74px, calc(var(--scene) * 0.108), 125px);
+}
+.sphereV > span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 49% 51% 52% 48% / 49% 50% 50% 51%;
+  background:
+    radial-gradient(ellipse at 29% 14%, #ffffffea 1%, #ffffff55 18%, transparent 57%),
+    radial-gradient(ellipse at 52% 85%, #ffffffc0, transparent 58%),
+    linear-gradient(145deg, color-mix(in srgb, var(--hue), white 47%), var(--hue));
+  border: 1px solid #ffffffe8;
+  box-shadow:
+    0 12px 23px -7px color-mix(in srgb, var(--ink) 32%, transparent),
+    inset 2px 3px 5px white,
+    inset 0 -3px 4px #ffffffbf,
+    inset -3px -6px 12px color-mix(in srgb, var(--ink) 25%, transparent);
+  transition: transform 0.55s var(--ease);
+}
+.sphereV > span:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #fff6;
+  border-radius: 50%;
+  border-bottom-color: #fff9;
+  border-left-color: #fff4;
+}
+.sphereV svg {
+  width: 39%;
+  height: 39%;
+  stroke-width: 1.7;
+  color: var(--ink);
+  filter: drop-shadow(0 1px 1px #fff9);
+}
+.sphereV b {
+  display: block;
+  font: 690 14px var(--display);
+  color: #fff;
+  text-shadow:
+    0 1px 5px #1a2e47,
+    0 1px 10px #081c3a9c;
+  letter-spacing: -0.015em;
+}
+.light .sphereV b {
+  color: #19344a;
+  text-shadow:
+    0 1px 4px white,
+    0 0 10px white,
+    0 0 16px white;
+}
+.sphereV:is(:focus-visible, :hover) > span {
+  transform: translateY(-5px) scale(1.09) rotate(-5deg);
+}
+.sphereV:active {
+  scale: 0.95;
+}
+.promptArea {
+  width: min(660px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  z-index: 1;
+  margin: clamp(15px, 2.1svh, 34px) 0 clamp(25px, 4.7svh, 65px);
+}
+.queryBox {
+  position: relative;
+  width: 100%;
+}
+.askV {
+  gap: 12px;
+  background: var(--light);
+  border: 1px solid var(--rim);
+  box-shadow: var(--float);
+  backdrop-filter: blur(25px);
+  padding: 9px 10px 9px 22px;
+  border-radius: 44px;
+  min-height: 64px;
+}
+.askV:focus-within {
+  box-shadow:
+    var(--float),
+    0 0 0 3px color-mix(in srgb, var(--lime) 36%, transparent);
+}
+.askV > svg {
+  width: 23px;
+  height: 23px;
+  color: var(--iris);
+}
+.askV input:not([type="checkbox"], [type="range"]) {
+  font-size: 16px;
+  flex: 1;
+  min-width: 0;
+  padding: 0 2px;
+  background: transparent;
+  outline: 0;
+  border: 0;
+  height: 42px;
+}
+.askV input::placeholder {
+  color: var(--dim);
+}
+.askV button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  flex: none;
+}
+.micV:hover {
+  background: var(--inset);
+}
+.micV[aria-pressed="true"] {
+  background: var(--rose);
+  color: var(--bg);
+}
+.askV .sendV {
+  background: var(--action);
+  color: var(--on);
+  opacity: 1;
+}
+.askV button svg {
+  width: 21px;
+  height: 21px;
+}
+.prompts {
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.prompts button {
+  backdrop-filter: blur(18px);
+  background: var(--glass);
+  font-size: 12.5px;
+  font-weight: 550;
+  border-radius: 32px;
+  padding: 8px 14px;
+  border: 1px solid var(--rim);
+  gap: 7px;
+  box-shadow: var(--depth);
+}
+.prompts button:hover {
+  background: var(--light);
+  transform: translateY(-2px);
+}
+.prompts svg {
+  width: 16px;
+  height: 16px;
+}
+.briefV {
+  background: var(--glass);
+  backdrop-filter: blur(28px);
+  width: min(100%, 1080px);
+  padding: 16px 8px;
+  box-shadow: var(--depth);
+  border-radius: 26px;
+  border: 1px solid var(--rim);
+  min-height: clamp(82px, 10svh, 112px);
+}
+.briefV button {
+  flex: 1;
+  gap: 14px;
+  padding: 4px 2%;
+  min-width: 0;
+  justify-content: flex-start;
+}
+.briefV button + button {
+  border-left: 1px solid var(--line);
+}
+.briefV button > span {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+.briefV small {
+  font-weight: 550;
+  font-size: 12px;
+  color: var(--dim);
+}
+.briefV b {
+  font: 670 14px/1.36 var(--display);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.briefV button > svg {
+  margin-left: auto;
+  color: var(--dim);
+  transition: transform 0.25s;
+}
+.briefV button:hover > svg {
+  transform: translateX(4px);
+}
+.briefV i {
+  font-style: normal;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  border-radius: 50%;
+  justify-content: center;
+  background: #d9ebff;
+  color: #205985;
+}
+.briefV button:last-child i {
+  background: #e4dff6;
+  color: #604886;
+}
+.briefV i.gaugeV {
+  background: conic-gradient(#29927c var(--angle), #fff6 0);
+  color: #194f45;
+  font: bold 11px var(--body);
+}
+.gaugeV span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e6f4f0;
+  width: 36px;
+  height: 36px;
+}
+.homeFoot {
+  gap: 24px;
+  justify-content: center;
+  height: clamp(39px, 5.8svh, 70px);
+  font-size: 12px;
+  color: white;
+  font-weight: 500;
+  filter: drop-shadow(0 1px 3px #1424348c);
+}
+.homeFoot > * {
+  gap: 6px;
+}
+.homeFoot svg,
+.footV svg {
+  width: 15px;
+  height: 15px;
+}
+.light .homeFoot {
+  color: #112e41;
+  text-shadow:
+    0 0 12px #fff,
+    0 1px 5px #fff9;
+  filter: none;
+}
+.statusV {
+  padding: 9px 16px;
+  gap: 12px;
+  background: var(--card);
+  border-radius: 16px;
+  color: var(--txt);
+  margin-top: 5px;
+  justify-content: center;
+  box-shadow: var(--depth);
+}
+.statusV button {
+  text-decoration: underline;
+}
+.promptArea .statusV {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 100%;
+}

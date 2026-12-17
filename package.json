@@ -1,6 +1,6 @@
 {
   "name": "atlas-personal",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Espace personnel hors ligne, en français",
   "type": "module",
   "private": true,
@@ -11,6 +11,9 @@
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
     "test:v2": "node tests/v2.mjs",
     "test:ui": "node tests/ui.mjs",
+    "test:v3": "node tests/v3.mjs",
+    "bench:future": "node --experimental-strip-types experiments/future.mjs",
+    "test:voice": "node tests/voice.mjs",
     "format": "prettier --write src tests server.mjs build.mjs"
   },
   "dependencies": {

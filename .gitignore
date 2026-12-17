@@ -20,6 +20,10 @@ ml/weights/
 atlas-*.json
 local-data/
 *.csv
+*.ics
+*.wav
+*.docx
+*.xlsx
 .vscode/
 *.log
 .ipynb_checkpoints/

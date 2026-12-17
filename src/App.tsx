@@ -1,30 +1,28 @@
 import { createStore, get, update } from "idb-keyval"
 import {
   ArrowLeftRight,
-  Bell,
   BriefcaseBusiness,
   CalendarDays,
-  ChevronDown,
   ChevronRight,
   Settings as Cog,
-  Database,
   Dumbbell,
   Files,
   FlaskConical,
   GraduationCap,
-  LayoutDashboard,
+  House,
   ListChecks,
-  Menu,
-  Moon,
-  PanelLeft,
   Plus,
-  Search,
   Sparkles,
-  Sun,
   Target,
   Wallet,
-  X,
+  Orbit,
+  Waypoints,
+  Import,
 } from "lucide-react"
+import { Studio } from "./v3/Studio"
+import { evolve, space, type Space } from "./v3/state"
+import { Memory } from "./v3/Memory"
+import { Imports } from "./v3/Imports"
 import React, { useEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
 import { LabPage } from "./ml/Lab"
@@ -33,21 +31,27 @@ import type { Engine } from "./ml/data"
 import { Career } from "./Career"
 import { Editor } from "./Editor"
 import { Finance } from "./Finances"
-import { Agenda, Goals, Home } from "./Home"
+import { Agenda, Goals } from "./Home"
 import { Intelligence } from "./Intelligence"
 import { Admin, Settings } from "./Settings"
 import { Sport } from "./Sport"
 import { Study } from "./Study"
 import { Productivity } from "./Time"
 import type { Data, Row } from "./core"
-import { add, all, by, events, profile, remaining, reminders, today } from "./core"
+import { add, all, by, events, remaining, reminders, today } from "./core"
 import { saveFile } from "./io"
 import { fresh, names, prepare, validate } from "./schema"
 import { seed } from "./seeds"
-import { Btn, Context, Empty, IconBtn, Item, List, Modal, Tag } from "./ui"
+import { Btn, Context, Empty, Item, List, Modal, Tag } from "./ui"
 declare const PERSONAL: any
+function Blank() {
+  return null
+}
 const pages = [
-  ["Tableau de bord", LayoutDashboard, Home],
+  ["Accueil", House, Blank],
+  ["Futurs", Orbit, Blank],
+  ["Mémoire", Waypoints, Memory],
+  ["Importer", Import, Imports],
   ["Intelligence", Sparkles, Intelligence],
   ["ML Lab", FlaskConical, LabPage],
   ["Calendrier", CalendarDays, Agenda],
@@ -69,7 +73,7 @@ const quick = [
   ["goal", "Objectif", Target],
   ["paper", "Démarche", Files],
 ] as const
-const storage = createStore("atlas-1", "espaces")
+const storage = createStore("atlas-v3", "espaces")
 const defaultPage = pages[0][0]
 function route() {
   try {
@@ -79,19 +83,11 @@ function route() {
     return { page: defaultPage, tab: "" }
   }
 }
-function Logo() {
-  return (
-    <svg viewBox="0 0 42 39" className="logo" fill="currentColor" aria-hidden>
-      <path d="M1 35 18.5 3h6L7.1 35zm10 0L25.9 7.6 41 35H29.7l-3.1-5.7h5.1l-5.8-10.6L17 35z" />
-    </svg>
-  )
-}
 function App({ data }: { data: Data }) {
   const [d, set] = useState(data),
     [{ page, tab }, navigate] = useState(route)
-  const [compact, shrink] = useState(localStorage.getItem("atlas-mini") === "yes"),
-    [mobile, drawer] = useState(false),
-    [light, theme] = useState(localStorage.getItem("atlas-theme") === "light")
+  const [light, theme] = useState(localStorage.getItem("atlas-theme") !== "dark")
+  const [epoch, renew] = useState(0)
   const [modal, show] = useState(""),
     [editing, editRow] = useState<Row | null>(null),
     [q, search] = useState(""),
@@ -101,7 +97,6 @@ function App({ data }: { data: Data }) {
     [, refresh] = useState(0)
   const current = useRef(d),
     problem = useRef(false),
-    p = profile(d),
     demo = d.mode === "demo",
     t = today()
   const [engine, status] = useState<Engine>({ online: false, encoders: [] })
@@ -146,7 +141,7 @@ function App({ data }: { data: Data }) {
   function go(name: string, tab = "") {
     const dest = "#" + encodeURIComponent(name) + (tab ? "/" + encodeURIComponent(tab) : "")
     if (location.hash !== dest) location.hash = dest
-    drawer(false)
+
     show("")
     search("")
     window.scrollTo(0, 0)
@@ -175,7 +170,7 @@ function App({ data }: { data: Data }) {
       })
       .finally(() => write((n) => n - 1))
   }
-  function batch(rows: Row[], msg = "Enregistré", remove: string[] = []) {
+  function batch(rows: Row[], msg = "Enregistré", remove: string[] = [], delta?: Partial<Space>) {
     const prev = current.current,
       updates = new Map(rows.map((r) => [r.id, r])),
       removed = new Set(remove)
@@ -186,7 +181,11 @@ function App({ data }: { data: Data }) {
         updates.delete(r.id)
         return replacement || r
       })
-    const next = { ...prev, rows: [...kept, ...updates.values()] }
+    const next = {
+      ...prev,
+      atlas: evolve(prev, rows, removed, delta),
+      rows: [...kept, ...updates.values()],
+    }
     for (const r of rows) {
       const err = validate(next, r)
       if (err) {
@@ -226,7 +225,7 @@ function App({ data }: { data: Data }) {
   useEffect(() => {
     const nav = () => {
       navigate(route())
-      drawer(false)
+
       show("")
       editRow(null)
       window.scrollTo(0, 0)
@@ -239,7 +238,6 @@ function App({ data }: { data: Data }) {
           show("search")
         }
       }
-      if (e.key === "Escape") drawer(false)
     }
     const timer = setInterval(() => refresh((x) => x + 1), 60000)
     window.addEventListener("hashchange", nav)
@@ -251,7 +249,7 @@ function App({ data }: { data: Data }) {
     }
   }, [])
   useEffect(() => {
-    document.title = page + " · ATLAS"
+    document.title = page + " · ATLAS V3"
   }, [page])
   useEffect(() => {
     if (!notice) return
@@ -262,9 +260,6 @@ function App({ data }: { data: Data }) {
     document.documentElement.classList.toggle("light", light)
     localStorage.setItem("atlas-theme", light ? "light" : "dark")
   }, [light])
-  useEffect(() => {
-    localStorage.setItem("atlas-mini", compact ? "yes" : "no")
-  }, [compact])
   const matches = (s: string) => s.toLowerCase().includes(q.trim().toLowerCase())
   const actions = [
     ...pages.map(([s, Icon]) => ({ s, Icon, fn: () => go(s) })),
@@ -276,20 +271,6 @@ function App({ data }: { data: Data }) {
         .filter((r) => matches(r.title + " " + (r.company || "") + " " + (r.notes || "")))
         .slice(0, 15)
     : []
-  const nav = (from: number, to: number) =>
-    pages.slice(from, to).map(([name, Icon]) => (
-      <button
-        type="button"
-        key={name}
-        title={name}
-        aria-current={page === name ? "page" : undefined}
-        className={"navitem " + (name === page ? "active" : "")}
-        onClick={() => go(name)}
-      >
-        <Icon />
-        <span>{name === "Intelligence" ? "Atlas Intelligence" : name}</span>
-      </button>
-    ))
   return (
     <Context.Provider
       value={{
@@ -328,117 +309,37 @@ function App({ data }: { data: Data }) {
             "",
           )
         },
-        reset: (x) => commit(x, "Espace restauré"),
+        configure: (delta, msg = "") => {
+          const prev = current.current
+          commit({ ...prev, atlas: { ...space(prev), ...delta } }, msg)
+        },
+        reset: (x) => {
+          for (const suffix of ["true", "false"])
+            localStorage.removeItem("atlas-timer-" + x.mode + "-" + suffix)
+          commit(x, "Espace restauré")
+          renew((e) => e + 1)
+        },
       }}
     >
-      <div className={"shell " + (compact ? "mini " : "") + (mobile ? "mobile" : "")}>
-        {mobile && (
-          <button className="backdrop" aria-label="Fermer le menu" onClick={() => drawer(false)} />
-        )}
-        <aside>
-          <div className="brand">
-            <Logo />
-            <span>ATLAS</span>
-            <button aria-label="Fermer" className="mobileonly" onClick={() => drawer(false)}>
-              <X />
-            </button>
-          </div>
-          <nav>
-            <div className="navgroup">{nav(0, 5)}</div>
-            <div className="navgroup">
-              <small>Espaces</small>
-              {nav(5, 11)}
-            </div>
-          </nav>
-          <div className="bottom">
-            <button className="mode" title="Changer d’espace" onClick={() => show("mode")}>
-              <div className={"modeMark " + (demo ? "iris" : "lime")}>
-                {demo ? <FlaskConical /> : <Database />}
-              </div>
-              <span>{demo ? "Mode démo" : "Mode personnel"}</span>
-              <ArrowLeftRight />
-            </button>
-            {nav(11, 12)}
-            <button className="identity" title="Profil" onClick={() => go("Réglages")}>
-              <div className="avatar">
-                {p.title
-                  .split(" ")
-                  .map((s: string) => s[0])
-                  .slice(0, 2)
-                  .join("")}
-              </div>
-              <div>
-                <b>{p.title}</b>
-                <small>
-                  {writing ? "Sauvegarde…" : fatal ? "Erreur de stockage" : "Données locales"}
-                </small>
-              </div>
-              <ChevronRight />
-            </button>
-          </div>
-        </aside>
-        <div className="workspace">
-          <header>
-            <div className="row">
-              <button
-                className="panelBtn desktop"
-                aria-label="Réduire le menu"
-                onClick={() => shrink(!compact)}
-              >
-                <PanelLeft />
-              </button>
-              <button className="panelBtn mobileonly" aria-label="Menu" onClick={() => drawer(true)}>
-                <Menu />
-              </button>
-              <i className="divide" />
-              <b>{page}</b>
-              <button
-                className="lab-status"
-                data-on={engine.online}
-                title="État du moteur local"
-                onClick={() => go("ML Lab")}
-              >
-                {engine.online ? "Intelligence locale" : "Standard"}
-              </button>
-            </div>
-            <div className="row tools">
-              <button
-                className="search"
-                aria-label="Rechercher"
-                onClick={() => {
-                  search("")
-                  show("search")
-                }}
-              >
-                <Search />
-                <span>Rechercher…</span>
-                <kbd>Ctrl K</kbd>
-              </button>
-              <IconBtn title={light ? "Thème sombre" : "Thème clair"} onClick={() => theme(!light)}>
-                {light ? <Moon /> : <Sun />}
-              </IconBtn>
-              <IconBtn title="Notifications" onClick={() => show("alerts")}>
-                <Bell />
-                {!!alerts.length && <i className="ping" />}
-              </IconBtn>
-              <Btn kind="primary quick" title="Ajout rapide" onClick={() => show("quick")}>
-                <Plus />
-                <span>Ajouter</span>
-                <ChevronDown />
-              </Btn>
-            </div>
-          </header>
-          <main>
-            {fatal && (
-              <div className="error">
-                {fatal}
-                <Btn onClick={() => saveFile("atlas-secours.json", JSON.stringify(d))}>Exporter</Btn>
-              </div>
-            )}
-            <Page key={page} />
-          </main>
+      <Studio
+        key={epoch}
+        light={light}
+        toggle={() => theme(!light)}
+        count={alerts.length}
+        writing={!!writing}
+        openSearch={() => {
+          search("")
+          show("search")
+        }}
+      >
+        <Page key={page} />
+      </Studio>
+      {fatal && (
+        <div role="alert" className="toast error">
+          {fatal}
+          <Btn onClick={() => saveFile("atlas-secours.json", JSON.stringify(d))}>Exporter</Btn>
         </div>
-      </div>
+      )}
       {editing && <Editor initial={editing} close={() => editRow(null)} />}
       {modal && (
         <Modal
@@ -537,7 +438,7 @@ class Boundary extends React.Component<{ children: React.ReactNode }, { broken: 
     return this.state.broken ? (
       <div className="pad">
         <h2>Affichage interrompu</h2>
-        <p>Recharge la page ou reviens au tableau de bord.</p>
+        <p>Recharge la page ou reviens à l’accueil.</p>
         <Btn
           onClick={() => {
             location.hash = ""
@@ -553,6 +454,7 @@ class Boundary extends React.Component<{ children: React.ReactNode }, { broken: 
   }
 }
 async function boot() {
+  document.documentElement.classList.toggle("light", localStorage.getItem("atlas-theme") !== "dark")
   const mode = localStorage.getItem("atlas-mode") === "perso" ? "perso" : "demo"
   let d = await get<Data>(mode, storage)
   if (!d) {

@@ -5,11 +5,7 @@ Set fs=CreateObject("Scripting.FileSystemObject")
 folder=fs.GetParentFolderName(WScript.ScriptFullName)
 shell.CurrentDirectory=folder
 file="index.html"
-port="4179"
-If fs.FileExists("ATLAS.html") Then
-  file="ATLAS.html"
-  port="4178"
-End If
+port="4183"
 profile=""
 If WScript.Arguments.Count>0 Then
   If WScript.Arguments(0)="Profile 1" Then profile=" --profile-directory=""Profile 1"""
@@ -31,7 +27,7 @@ For i=1 To 30
   http.SetTimeouts 200,200,300,300
   http.Send
   If Err.Number=0 Then
-    If http.GetResponseHeader("X-Atlas-Local")="2" And Err.Number=0 Then ready=True
+    If http.GetResponseHeader("X-Atlas-Local")="3" And Err.Number=0 Then ready=True
   End If
   If ready Then Exit For
 Next

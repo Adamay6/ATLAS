@@ -11,7 +11,7 @@ import {
   Plus,
   X,
 } from "lucide-react"
-import React, { createContext, useContext, useEffect, useId, useRef, useState } from "react"
+import React, { createContext, useContext, useLayoutEffect, useId, useRef, useState } from "react"
 import type { Data, Row } from "./core"
 import {
   add,
@@ -33,7 +33,9 @@ import {
 import { names } from "./schema"
 export type Node = React.ReactNode
 import type { Lab, Engine } from "./ml/data"
+import type { Space } from "./v3/state"
 export type Actions = {
+  configure: (delta: Partial<Space>, msg?: string) => void
   engine: Engine
   patchLab: (delta: Partial<Lab>, person?: Row) => void
   d: Data
@@ -44,7 +46,7 @@ export type Actions = {
   edit: (r: Row) => void
   create: (kind: string, p?: any) => void
   save: (r: Row) => void
-  batch: (r: Row[], msg?: string, remove?: string[]) => void
+  batch: (r: Row[], msg?: string, remove?: string[], delta?: Partial<Space>) => void
   toast: (s: string) => void
   show: (v: string) => void
   swap: () => void
@@ -435,7 +437,7 @@ export function Modal({
   wide?: boolean
 }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current!
     el.showModal()
     return () => el.close()

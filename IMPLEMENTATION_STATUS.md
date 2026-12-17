@@ -1,6 +1,6 @@
 # Journal de réalisation · ATLAS 3
 
-Point de départ vérifié le 17 décembre 2026 sur la branche privée `feature/atlas-v2-ml` à `90640b6`. Travail isolé sur `feature/atlas-v3`. Aucune fusion ni publication.
+Point de départ vérifié le 17 décembre 2026 sur la branche de référence `feature/atlas-v2-ml` à `90640b6`. Travail isolé sur `feature/atlas-v3`. Aucune fusion ni publication.
 
 ## Audit de départ
 
@@ -12,8 +12,14 @@ Les prévisions directes comparent les méthodes par horizon sur des origines or
 
 Conserver le socle testé et les moteurs spécialisés. Nouvelle scène, espace de stockage indépendant et extension versionnée, port 4183. Moteur conditionnel local et navigation indépendante des modèles lourds. Les fichiers restent des entrées inertes. Démonstration isolée et hypothèses explicites. Le budget d’animation dépend des capacités du poste.
 
-## En cours
+## Première intégration
 
-- Direction artistique, scène, navigation, mémoire et expérience de décision.
-- En parallèle, compagnon procédural, voix locale, simulation et explications.
-- À vérifier ensuite sur les deux espaces, dans un profil temporaire, avec mesures reproductibles et revue visuelle. Documentation et livraison après validation.
+Moteur conditionnel et analyse de décision testés sur dix cas. Rendu 3D CPU personnalisé et contrôlé en navigateur sans WebGL. Reconnaissance et synthèse françaises exécutées localement. État enrichi de la mémoire, des importations, des décisions et des préférences. Navigation, interpréteur et dialogue reliés aux calculs.
+
+## Validation
+
+Les tests de type, 56 tests Node et 22 tests Python sont passés. Les parcours Chrome ont vérifié 46 vues en deux tailles, le mode hors ligne, l’isolation des espaces, la migration de démonstration, la voix synthétique et le suivi de la décision. Les premiers contrôles ont révélé un débordement à 390 px, une transition de palette au démarrage et un défaut de restitution du focus. Corrections vérifiées dans la seconde série.
+
+## Livraison en cours
+
+L’API GitHub authentifiée puis la lecture anonyme indiquent que le dépôt amont est public. Conserver localement la branche avec son historique. Préparer l’installation, la notice illustrée et l’archive autonome de sources, sans modifier la visibilité en ligne. Documentation et livraison après validation.

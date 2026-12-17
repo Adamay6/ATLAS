@@ -1,11 +1,13 @@
 import http from "node:http"
 import { bridge } from "./ml/bridge.mjs"
-import { readFile, existsSync } from "node:fs"
+import { readFile } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { execFile } from "node:child_process"
 process.chdir(fileURLToPath(new URL(".", import.meta.url)))
-const file = existsSync("ATLAS.html") ? "ATLAS.html" : "index.html"
-const port = file === "ATLAS.html" ? 4178 : 4179
+const file = "index.html"
+const port = ["4184", "4185", "4186"].includes(process.env.ATLAS_TEST_PORT)
+  ? Number(process.env.ATLAS_TEST_PORT)
+  : 4183
 const base = "http://127.0.0.1:" + port
 const routes = {
   "/": [file, "text/html; charset=utf-8"],
@@ -43,7 +45,7 @@ const server = http.createServer((req, res) => {
       "X-Frame-Options": "DENY",
       "Cross-Origin-Resource-Policy": "same-origin",
       "Cache-Control": "no-cache",
-      "X-Atlas-Local": "2",
+      "X-Atlas-Local": "3",
     })
     res.end(data)
   })
@@ -52,7 +54,7 @@ server.on("error", async (e) => {
   if (e.code === "EADDRINUSE") {
     try {
       const response = await fetch(base, { method: "HEAD", redirect: "error" })
-      if (response.headers.get("x-atlas-local") === "2") {
+      if (response.headers.get("x-atlas-local") === "3") {
         console.log("ATLAS est déjà ouvert.")
         open()
         return
@@ -62,7 +64,10 @@ server.on("error", async (e) => {
   console.error("Lancement impossible · " + e.message)
   process.exitCode = 1
 })
-if (process.argv.includes("--desktop")) setInterval(() => { if (Date.now() - lastUse > 1800000) server.close() }, 60000).unref()
+if (process.argv.includes("--desktop"))
+  setInterval(() => {
+    if (Date.now() - lastUse > 1800000) server.close()
+  }, 60000).unref()
 server.listen(port, "127.0.0.1", () => {
   console.log("ATLAS · " + base + " · Ctrl+C pour fermer le serveur local.")
   open()

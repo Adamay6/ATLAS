@@ -270,13 +270,13 @@ main {
   stroke-width: 2;
 }
 .btn.primary {
-  background: #baf477;
-  color: #17220d;
+  background: var(--action);
+  color: var(--on);
   border-color: transparent;
   font-weight: 650;
 }
 .btn.primary:hover:not(:disabled) {
-  background: #cdf898;
+  background: var(--action);
 }
 .btn.ghost,
 .btn.icon,
@@ -846,14 +846,14 @@ main > * {
 .weeks button.active,
 .calendar button.active,
 .habitday.active {
-  background: #baf477;
-  color: #182211;
+  background: var(--action);
+  color: var(--on);
 }
 .week button.active b {
-  color: #182211;
+  color: var(--on);
 }
 .week button.active i {
-  background: #182211;
+  background: var(--on);
 }
 .week button span {
   text-transform: capitalize;

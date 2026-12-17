@@ -369,6 +369,16 @@ export function validate(d: Data, r: Row) {
       if (
         typeof v.name !== "string" ||
         typeof v.src !== "string" ||
+        /[\\/:*?"<>|\x00-\x1F\u202a-\u202e\u2066-\u2069]/u.test(v.name) ||
+        !(
+          v.src.startsWith("data:application/pdf;")
+            ? /\.pdf$/i
+            : v.src.startsWith("data:image/jpeg;")
+              ? /\.jpe?g$/i
+              : v.src.startsWith("data:image/png;")
+                ? /\.png$/i
+                : /\.webp$/i
+        ).test(v.name) ||
         !/^data:(application\/pdf|image\/(png|jpeg|webp));base64,[A-Za-z0-9+/=]+$/.test(v.src) ||
         v.src.length > 7100000
       )

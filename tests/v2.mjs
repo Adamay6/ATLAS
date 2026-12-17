@@ -1,7 +1,9 @@
 import { chromium } from "playwright-core"
 import { strict as assert } from "node:assert"
 import { mkdirSync } from "node:fs"
-const url = process.env.ATLAS_URL || "http://127.0.0.1:4179/"
+const url = new URL("/", process.env.ATLAS_URL || "http://127.0.0.1:4183/").href
+assert.equal(new URL(url).hostname, "127.0.0.1")
+assert.equal(new URL(url).protocol, "http:")
 const path = process.env.SHOTS
 if (path) mkdirSync(path, { recursive: true })
 const browser = await chromium.launch({ channel: process.env.BROWSER || "chrome", headless: true })
@@ -21,7 +23,7 @@ p.on("request", (r) => {
 p.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text())
 })
-p.setDefaultTimeout(45000)
+p.setDefaultTimeout(90000)
 const main = p.locator("main")
 const btn = (k) => main.getByRole("button", { name: k, exact: true }).first()
 const click = (k) => btn(k).click()
@@ -61,11 +63,19 @@ try {
   }
   assert.equal((await fetch(url + "ml/weights")).status, 403)
   assert.equal((await fetch(url + "profil.prive.json")).status, 404)
+  const head = await fetch(url, { method: "HEAD" })
+  assert.equal(head.headers.get("x-atlas-local"), "3")
+  const status = await (await fetch(url + "ml/status", { method: "POST", headers, body })).json()
+  assert.equal(status.online, true, "Le moteur Python local est nécessaire pour ce parcours.")
+  assert.ok(status.encoders.length, "Le test sémantique nécessite au moins un encodeur local.")
   await go("ML Lab")
-  await p.locator(".lab-status[data-on=true]").waitFor({ state: "attached" })
+  await p.locator(".modeV").filter({ hasText: "Démo" }).waitFor()
   await click("Mode expert")
+  await see("Jeu de données actuel")
   await click("Entraîner et comparer")
   await see("Comparaison chronologique")
+  await see("Courbe d’apprentissage · Ridge")
+  await see("Ablation · Ridge")
   await inspect("lab")
   await main
     .getByText("Comparaison chronologique")
@@ -81,6 +91,12 @@ try {
   )
   assert.equal(runs.length, 3)
   assert.equal(runs[0].data.models[1].amount, runs[2].data.models[1].amount)
+  assert.equal(runs[0].data.days, 548)
+  for (const model of runs[0].data.models) {
+    assert.equal(model.diagnostics.curve.length, 4)
+    assert.equal(model.diagnostics.ablation.length, 4)
+    assert.equal(model.scores[model.best].segments.test.length, 9)
+  }
   await p.reload()
   await see("paramètres repris")
   await go("Carrière", "CV et preuves")
@@ -150,9 +166,16 @@ try {
   await go("Intelligence", "Explorer mes compromis")
   await click("Calculer le front")
   await see("Front de Pareto")
-  await p.locator(".lab-front circle").nth(25).click()
+  const dots = p.locator(".lab-front circle")
+  const count = await dots.count()
+  assert.ok(count > 1, "Deux alternatives au minimum sont nécessaires pour comparer des semaines.")
+  const ref = dots.nth(Math.floor(count / 3))
+  const selected = dots.nth(Math.floor((2 * count) / 3))
+  await ref.click()
   await click("Prendre cette semaine comme référence")
-  await p.locator(".lab-front circle").nth(55).click()
+  await selected.press("Enter")
+  assert.equal(await selected.getAttribute("r"), "7")
+  assert.equal(await ref.getAttribute("stroke"), "var(--txt)")
   await main
     .getByText("Front de Pareto")
     .first()
@@ -160,7 +183,9 @@ try {
   await inspect("pareto")
   await go("Réglages")
   await click("Passer en personnel")
-  await p.locator(".mode").filter({ hasText: "Mode personnel" }).waitFor()
+  await p.locator(".modeV").filter({ hasText: "Personnel" }).waitFor()
+  await p.getByRole("button", { name: "Passer", exact: true }).click()
+  await see("Bienvenue dans ATLAS")
   await go("ML Lab")
   await click("Entraîner et comparer")
   await see("Historique insuffisant")

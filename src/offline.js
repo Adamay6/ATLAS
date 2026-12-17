@@ -23,6 +23,10 @@ self.addEventListener("activate", (e) =>
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url)
   if (u.origin !== self.location.origin) return
+  if (u.pathname === "/ml/voice_status" && e.request.method === "POST") {
+    e.respondWith(fetch(e.request).catch(() => Response.json({ available: false, voices: [] })))
+    return
+  }
   if (u.pathname === "/ml/status" && e.request.method === "POST") {
     e.respondWith(
       fetch(e.request).catch(() => Response.json({ online: false, encoders: [], schema: 2 })),

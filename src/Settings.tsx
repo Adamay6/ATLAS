@@ -103,7 +103,6 @@ export function Settings() {
   const demo = d.mode === "demo"
   return (
     <>
-      <Title text="Réglages" hint="Profil, préférences et portabilité des données." />
       <div className="grid2">
         <div className="stack">
           <Card title="Mon profil" action={<Btn onClick={() => edit(p)}>Modifier</Btn>}>
@@ -129,7 +128,9 @@ export function Settings() {
               <Btn kind="primary" onClick={swap}>
                 {demo ? "Passer en personnel" : "Passer en démonstration"}
               </Btn>
-              {demo && <Btn onClick={() => set(seed("demo"))}>Réinitialiser la démo</Btn>}
+              <Btn kind="danger" onClick={() => set(seed(d.mode))}>
+                {demo ? "Réinitialiser la démo" : "Effacer mon espace personnel"}
+              </Btn>
             </div>
           </Card>
         </div>
@@ -162,6 +163,7 @@ export function Settings() {
                   if (!f) return
                   e.target.value = ""
                   try {
+                    if (f.size > 64000000) throw Error("Fichier trop volumineux.")
                     set(restore(await f.text(), d.mode))
                     fail("")
                   } catch (e) {
@@ -178,16 +180,18 @@ export function Settings() {
           </Card>
           <Card title="Confidentialité" icon={<ShieldCheck />}>
             <p>
-              Les données sont enregistrées dans ce navigateur pour cette adresse. Le moteur facultatif calcule sur ce PC. Les sauvegardes peuvent inclure le texte du CV, les observations et les modèles. Les modèles financiers sont à recalculer après restauration. Le stockage IndexedDB et les
-              exports ne sont pas chiffrés par ATLAS. Utilise un compte Windows privé et conserve une
-              copie des sauvegardes dans un endroit sûr.
+              Les données sont enregistrées dans ce navigateur pour cette adresse. Le moteur facultatif
+              calcule sur ce PC. Les sauvegardes peuvent inclure le texte du CV, les observations et les
+              modèles. Les modèles financiers sont à recalculer après restauration. Le stockage IndexedDB
+              et les exports ne sont pas chiffrés par ATLAS. Utilise un compte Windows privé et conserve
+              une copie des sauvegardes dans un endroit sûr.
             </p>
             <p>
               Effacer les données du site ou utiliser la navigation privée peut entraîner une perte. Les
               liens officiels s’ouvrent uniquement à ta demande. Aucun compte externe requis.
             </p>
           </Card>
-          <Card title="ATLAS · 2.0">
+          <Card title="ATLAS · 3.0">
             <p>
               {location.protocol === "file:"
                 ? "Version autonome. Garde ce fichier à la même adresse. Pour installer l’application, lance la version Windows locale."

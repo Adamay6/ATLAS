@@ -1,3 +1,4 @@
+import { assertSpace } from "./v3/state.ts"
 import Papa from "papaparse"
 import type { Data, Row } from "./core.ts"
 import { all, amount, date, iso } from "./core.ts"
@@ -5,6 +6,7 @@ import { weights } from "./ml/language.ts"
 import { categories, flows } from "./money.ts"
 import { fields, fresh, prepare, validate } from "./schema.ts"
 export function restore(raw: string, mode: Data["mode"]): Data {
+  if (raw.length > 64000000) throw Error("Sauvegarde trop volumineuse.")
   const d = JSON.parse(raw)
   if (d?.version !== 1 || !Array.isArray(d.rows) || !["demo", "perso"].includes(d.mode))
     throw Error("Sauvegarde ATLAS v1 attendue.")
@@ -32,6 +34,7 @@ export function restore(raw: string, mode: Data["mode"]): Data {
     const error = validate(d, r)
     if (error) throw Error(error + " · " + r.title)
   }
+  if (d.atlas !== undefined) assertSpace(d.atlas, mode)
   if (d.lab) {
     const a = d.lab
     if (

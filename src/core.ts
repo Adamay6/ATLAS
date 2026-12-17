@@ -1,6 +1,13 @@
 export type Row = { id: string; kind: string; title: string; [key: string]: any }
 import type { Lab } from "./ml/data.ts"
-export type Data = { lab?: Lab; version: 1; mode: "demo" | "perso"; rows: Row[]; stamp: number }
+export type Data = {
+  atlas?: import("./v3/state.ts").Space
+  lab?: Lab
+  version: 1
+  mode: "demo" | "perso"
+  rows: Row[]
+  stamp: number
+}
 export const make = (kind: string, title: string, props: Record<string, any> = {}): Row => ({
   kind,
   title,
@@ -81,7 +88,7 @@ export const safeURL = (s: string) => {
   }
 }
 export const groups = ["Personnel", "Université", "Carrière", "Sport", "Finances", "Administratif"]
-export const spaces = ["Jobs étudiants", "Alternances", "Masters"]
+export const spaces = ["Jobs étudiants", "Alternances", "Masters", "Emplois", "Missions", "Formations"]
 export const states = ["À préparer", "Envoyée", "Entretien", "Acceptée", "Refusée"]
 export function priority(r: Row, t = today()) {
   const days = r.date ? gap(t, r.date) : 99
