@@ -1,8 +1,26 @@
 # Dictionnaire des données
 
+## Extension de l’espace V3
+
+Le type [Space](src/v3/state.ts) enrichit la racine sans changer les fiches V1 et V2. Une sauvegarde antérieure ne possède pas encore cette extension. Les valeurs par défaut sont calculées selon le mode.
+
+| Champ sous atlas | Unité ou type | Origine et durée de conservation |
+| --- | --- | --- |
+| schema, mode, ready | 3, demo ou perso, booléen | Cloisonnement et état de l’accueil guidé |
+| spheres, language | 0 à 6 domaines distincts, fr ou en | Choix de l’utilisateur. La traduction couvre l’accueil principal et les commandes de navigation, partiellement. |
+| name, color, eyes, quality, companion, reduce | Chaîne, hexadécimal, énumérations et booléens | Apparence et préférences. La voix choisie reste dans la session. |
+| proactive, snoozed | Niveau et date civile | Priorisation locale. Une suspension pour aujourd’hui expire au changement de date. |
+| keep, history | Booléen et liste de 30 couples maximum | Question soumise, réponse et date, uniquement avec accord. Aucun audio. |
+| records | id de fiche, date de mise à jour, provenance et validation | Une modification conserve l’origine initiale. La suppression retire la trace. Les fiches reprises sans trace sont à vérifier. |
+| imports | Lots datés et empreintes des lignes | L’empreinte FNV sert à détecter une modification pour l’annulation. Elle ne sert pas à authentifier les données. |
+| decisions | Liste de snapshots | Choix, ensemble d’options, règles de préférence, motif, graine, horizon, flux connus, quantiles et résultat déclaré facultatif. |
+| decisions[].actual | Date, solde en euros, heures hebdomadaires et texte | Constat saisi par la personne, modifiable et supprimable. Les écarts automatiques proviennent des opérations du compte. |
+
+Le [jumeau personnel](src/v3/twin.ts) constitue une vue calculée. Un compte, une tâche ou une formation sont reliés aux fiches par leurs identifiants. Le statut de validation porte sur la saisie. Les probabilités de réalisation sont des estimations séparées. Pour chaque tranche horaire, avec k tâches terminées sur n déclarations, la moyenne de la loi Beta(k+1, n−k+1) vaut (k+1)/(n+2). L’interface montre la dispersion à partir de huit observations et ne confond pas cette valeur avec un effet causal. Le calcul est refait à chaque modification lorsque le consentement est actif.
+
 ## Persistance dans le navigateur
 
-La base atlas-1 utilise le magasin espaces. Les clés demo et perso ne sont jamais jointes. Les dates civiles sont au format AAAA-MM-JJ. Les heures sont locales. Les montants sont exprimés en euros et les durées en minutes sauf indication explicite.
+La base atlas-v3 utilise le magasin espaces. Les clés demo et perso ne sont jamais jointes. Les dates civiles sont au format AAAA-MM-JJ. Les heures sont locales. Les montants sont exprimés en euros et les durées en minutes sauf indication explicite.
 
 | Champ | Type | Rôle |
 |---|---|---|

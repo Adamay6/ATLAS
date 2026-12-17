@@ -1,4 +1,48 @@
-# ATLAS 2.0 · Bancs d’essai du 16 décembre 2026
+# ATLAS V3 · Évaluations locales
+
+Toutes les expériences utilisent des données fictives ou des exemples annotés. Les temps proviennent d’un poste Windows x64. La démonstration interactive est datée à sa première création. Les scripts fixent leurs dates. Une journée de décalage modifie les découpes et les événements de la semaine.
+
+## Futurs conditionnels
+
+[Script](experiments/future.mjs) · [Résultats complets et douze origines historiques](experiments/future.json)
+
+`npm.cmd run bench:future` reproduit le calcul du 17 décembre 2026 avec Node 24.12, graine 2741. Les trois options partagent les mêmes 400 suites de semaines tirées. Les 30 répétitions par horizon suivent un échauffement.
+
+| Horizon | Médiane | P95 |
+| --- | ---: | ---: |
+| 1 mois | 11,22 ms | 21,10 ms |
+| 3 mois | 10,18 ms | 12,84 ms |
+| 6 mois | 12,91 ms | 15,52 ms |
+| 12 mois | 21,78 ms | 31,92 ms |
+
+Le test rétrospectif à un mois retire les opérations ponctuelles postérieures à chaque départ. Les engagements récurrents inscrits sont supposés connus. La MAE du solde atteint **105,14 €**. Le résultat réel synthétique est entre les quantiles 10 et 90 dans **8 cas sur 12**. La couverture empirique de 66,7 % est inférieure aux 80 % nominaux. Ces douze points ne permettent pas une calibration fiable. Il n’existe pas de validation de cette bande à douze mois.
+
+## Modèles financiers
+
+[Profilage](experiments/lab_profile.py) · [Mesures, ablations et courbes](experiments/lab_profile.json)
+
+`python experiments/lab_profile.py` dans l’environnement installé utilise 548 jours arrêtés au 16 décembre 2026. CPU, un thread BLAS, Python 3.12.14, NumPy 2.2.6, scikit-learn 1.7.2. Le test reste fermé pendant la sélection. Les MAE au test sont de **45,45 € à 7 jours pour V1**, **120,66 € à 30 jours pour Ridge**, **128,60 € à 90 jours pour V1**. Le choix simple est donc fréquent.
+
+| Travail en processus chaud, trois horizons | Répétitions | Médiane | P95 |
+| --- | ---: | ---: | ---: |
+| Entraînement | 5 | 2 469,86 ms | 2 696,87 ms |
+| Reprise, variables et signaux inclus | 20 | 160,62 ms | 176,07 ms |
+
+Un entraînement isolé atteint 3 117 936 octets suivis par tracemalloc. Les matrices représentent 1 021 880 octets. Les valeurs ne s’additionnent pas. Les allocations natives non suivies, le navigateur, le lancement, les imports et le transport ne sont pas inclus.
+
+**Contre-exemple visible dans le laboratoire.** Sur la démo créée le 17 décembre, à 30 jours, la validation favorise Ridge (65,56 € contre 80,26 €). Sur quatre origines de test, Ridge obtient 59,73 € contre 51,35 € pour V1. La référence simple reste affichée. Sélectionner à nouveau à partir du test invaliderait ce témoin. [Capture des mesures](docs/v3/models.png).
+
+## Voix, langage et interface
+
+[Protocole voix](VOICE.md) · [Bench voix](ml/voice_bench.py) · [Parcours de décision](tests/v3.mjs)
+
+Sur huit questions lues par la voix Windows Julie, Vosk réalise une substitution en 57 mots normalisés. Les médianes de synthèse et de transcription sont de 126,5 ms et 2,73 s. Le processus Python a atteint 197,3 Mio de mémoire résidente. Une voix synthétique propre ne mesure pas la robustesse à la parole spontanée ou au bruit.
+
+Le contrôle `node experiments/nlp.mjs test` reproduit le F1 micro de 0,972 pour les règles sur les 30 textes de test historiques. Les essais UI ont couvert les données fictives, les deux modes, la voix avec entrée simulée, les imports, l’optimisation et la mémoire des choix dans des profils Chrome temporaires. Aucun test utilisateur longitudinal n’a été réalisé.
+
+---
+
+## Archive ATLAS 2.0 · Bancs d’essai du 16 décembre 2026
 
 **Conclusion.** Dans les cas annotés, les règles V2 réduisent fortement les faux positifs. À dates strictes, le solveur termine 40 tâches de plus sur 245. Sur cette trajectoire financière, la V1 reste difficile à battre. Aucune mesure ci-dessous ne provient d’un suivi personnel réel.
 
