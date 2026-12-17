@@ -6,6 +6,16 @@ from importlib.util import find_spec
 
 
 def run(op, data):
+    if op in ("voice_status", "transcribe", "synthesize"):
+        from voice import status, synthesize, transcribe
+
+        if op == "voice_status":
+            return status()
+        if op == "transcribe":
+            return transcribe(data)
+        import asyncio
+
+        return asyncio.run(synthesize(data))
     if op == "status":
         from pathlib import Path
 

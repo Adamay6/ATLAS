@@ -1,8 +1,11 @@
 import { spawn } from "node:child_process"
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { resolve } from "node:path"
 const allowed = new Set([
   "status",
+  "voice_status",
+  "transcribe",
+  "synthesize",
   "semantic",
   "pdf",
   "train",
@@ -12,6 +15,7 @@ const allowed = new Set([
   "pareto",
   "behavior",
 ])
+const byteLimits = { pdf: 7200000, transcribe: 855000, synthesize: 4096, voice_status: 256 }
 let running = 0
 
 export async function bridge(req, res, base) {
@@ -26,6 +30,26 @@ export async function bridge(req, res, base) {
     res.end(JSON.stringify(obj))
   }
   const op = req.url.slice(4)
+  if (
+    op === "voice-processor.js" &&
+    req.method === "GET" &&
+    req.headers.host === new URL(base).host &&
+    (!req.headers.origin || req.headers.origin === base) &&
+    (!req.headers["sec-fetch-site"] || req.headers["sec-fetch-site"] === "same-origin")
+  ) {
+    try {
+      const source = readFileSync(new URL("./voice-processor.js", import.meta.url))
+      res.writeHead(200, {
+        "Content-Type": "text/javascript; charset=utf-8",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Cross-Origin-Resource-Policy": "same-origin",
+      })
+      return res.end(source)
+    } catch {
+      return answer({ error: "Module audio absent." }, 404)
+    }
+  }
   if (
     !allowed.has(op) ||
     req.headers.host !== new URL(base).host ||
@@ -42,18 +66,31 @@ export async function bridge(req, res, base) {
   if (!existsSync(python)) return answer({ online: false, error: "Python local non activé." })
   if (running >= 3)
     return answer({ error: "Calcul déjà en cours. Réessaye dans quelques secondes." }, 429)
+  const maxBytes = byteLimits[op] || 4000000
+  if (Number(req.headers["content-length"]) > maxBytes)
+    return answer({ error: "Entrée trop volumineuse." }, 413)
   let size = 0,
     parts = []
   try {
     for await (const buf of req) {
       size += buf.length
-      if (size > (op === "pdf" ? 7200000 : 4000000))
-        return answer({ error: "Entrée trop volumineuse." }, 413)
+      if (size > maxBytes) return answer({ error: "Entrée trop volumineuse." }, 413)
       parts.push(buf)
     }
     const data = Buffer.concat(parts)
     const input = JSON.parse(data)
-    if (!["demo", "perso"].includes(input.mode) || input.schema !== 2) throw Error()
+    if (
+      !["demo", "perso"].includes(input.mode) ||
+      input.schema !== 2 ||
+      !input.data ||
+      typeof input.data !== "object" ||
+      Array.isArray(input.data)
+    )
+      throw Error()
+    // D’autres opérations ont pu démarrer pendant la lecture du corps HTTP.
+    if (res.destroyed) return
+    if (running >= 3)
+      return answer({ error: "Calcul déjà en cours. Réessaye dans quelques secondes." }, 429)
     const child = spawn(python, ["-E", "-s", "-X", "utf8", "ml/worker.py", op], {
       windowsHide: true,
       stdio: ["pipe", "pipe", "ignore"],

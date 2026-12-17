@@ -1,0 +1,15 @@
+# Optionnel, en complément de ml/requirements.txt. Testé sur Windows x64, Python 3.12.
+vosk==0.3.45
+cffi==2.1.1
+pycparser==3.12
+requests==2.34.2
+charset-normalizer==3.5.3
+urllib3==2.8.1
+srt==3.5.3
+websockets==17.4
+winrt-runtime==4.2.1 ; sys_platform == "win32"
+winrt-Windows.Foundation==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Foundation.Collections==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Storage.Streams==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Media==4!10.0.28000.3231 ; sys_platform == "win32"
+winrt-Windows.Media.SpeechSynthesis==4!10.0.28000.3231 ; sys_platform == "win32"
